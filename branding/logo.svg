@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="360" viewBox="0 0 1400 360">
+  <defs>
+    <clipPath id="r"><rect x="20" y="20" width="320" height="320" rx="72"/></clipPath>
+  </defs>
+  <g clip-path="url(#r)">
+    <image href="icon.svg" x="20" y="20" width="320" height="320"/>
+  </g>
+  <text x="392" y="226" font-family="New York, Georgia, 'Times New Roman', serif" font-size="150" font-weight="700" fill="#26346E" letter-spacing="-2">Lexi <tspan font-weight="400" fill="#0F6E74">Reader</tspan></text>
+  <rect x="396" y="256" width="200" height="16" rx="8" fill="#FFB43A"/>
+</svg>

@@ -3,3 +3,13 @@
 .swiftpm/
 Package.resolved
 xcuserdata/
+*.xcodeproj/
+DerivedData/
+__pycache__/
+
+# Book preparation work directories (sources and model answers; large and often copyrighted)
+work/
+
+# Personal signing settings
+Standalone/Config/Local.xcconfig
+.claude/settings.local.json

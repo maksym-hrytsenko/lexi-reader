@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#26346E"/>
+      <stop offset="1" stop-color="#0F6E74"/>
+    </linearGradient>
+    <linearGradient id="pageL" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#FFF9EE"/>
+      <stop offset="1" stop-color="#EFE5D3"/>
+    </linearGradient>
+    <linearGradient id="pageR" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#EDE2CE"/>
+      <stop offset="0.12" stop-color="#FFF9EE"/>
+      <stop offset="1" stop-color="#FFFDF7"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="18" stdDeviation="22" flood-color="#06172E" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+  <rect width="1024" height="1024" fill="url(#bg)"/>
+  <g filter="url(#shadow)">
+    <path d="M512 392 C430 340 300 330 196 352 L196 778 C300 758 430 766 512 818 Z" fill="url(#pageL)"/>
+    <path d="M512 392 C594 340 724 330 828 352 L828 778 C724 758 594 766 512 818 Z" fill="url(#pageR)"/>
+  </g>
+  <g stroke-linecap="round" stroke-width="24" fill="none">
+    <g stroke="#CDBFA8">
+      <path d="M252 444 L456 452"/>
+      <path d="M252 508 L456 516"/>
+      <path d="M252 572 L420 578"/>
+      <path d="M252 636 L456 644"/>
+      <path d="M252 700 L380 704"/>
+      <path d="M568 452 L604 450"/>
+      <path d="M568 516 L772 508"/>
+      <path d="M568 580 L772 572"/>
+      <path d="M568 644 L700 638"/>
+      <path d="M568 708 L772 700"/>
+    </g>
+    <path d="M646 448 L772 444" stroke="#FFB43A" stroke-width="40"/>
+  </g>
+  <g>
+    <path d="M590 142 H830 A44 44 0 0 1 874 186 V266 A44 44 0 0 1 830 310 H748 L712 372 L690 310 H590 A44 44 0 0 1 546 266 V186 A44 44 0 0 1 590 142 Z" fill="#FFB43A"/>
+    <g stroke="#26346E" stroke-width="24" stroke-linecap="round">
+      <path d="M596 200 L824 200"/>
+      <path d="M596 252 L742 252"/>
+    </g>
+  </g>
+</svg>

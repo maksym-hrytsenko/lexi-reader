@@ -1,5 +1,0 @@
-/* Margin: Ukrainian. Keys start with the module id; keep them identical in uk/ru/en. */
-"margin.name" = "Margin";
-"margin.summary" = "Новий застосунок Pocket";
-"margin.empty.title" = "Тут буде Margin";
-"margin.empty.message" = "Модуль підключено до Pocket. Почни з MarginRootView.swift.";
