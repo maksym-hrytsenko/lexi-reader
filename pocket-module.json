@@ -1,0 +1,7 @@
+{
+  "id": "margin",
+  "contract": 1,
+  "product": "Margin",
+  "entry": "MarginModule",
+  "permissions": []
+}
