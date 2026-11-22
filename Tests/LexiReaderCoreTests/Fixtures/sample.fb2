@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FictionBook xmlns="http://www.gribuser.ru/xml/fictionbook/2.0"><description><title-info><author><first-name>Mark</first-name><last-name>Twain</last-name></author><book-title>Short Tales</book-title><lang>en</lang></title-info></description>
+<body><section><title><p>Chapter One</p></title><p>Tom was <emphasis>very</emphasis> happy today.</p><p>He ran home.</p></section>
+<section><title><p>Chapter Two</p></title><subtitle>A note</subtitle><p>The cat slept on the warm mat.</p></section></body>
+<body name="notes"><section><p>A note that must be skipped.</p></section></body></FictionBook>

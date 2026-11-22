@@ -1,0 +1,1876 @@
+{
+ "chunk": "001",
+ "book": {
+  "title": {
+   "en": "Aesop's Fables",
+   "uk": "Байки Езопа",
+   "ru": "Басни Эзопа"
+  },
+  "author": {
+   "en": "Aesop",
+   "uk": "Езоп",
+   "ru": "Эзоп"
+  }
+ },
+ "chapters": [
+  {
+   "id": "c1",
+   "title": {
+    "en": "The Fox and the Grapes",
+    "uk": "Лисиця і виноград",
+    "ru": "Лиса и виноград"
+   }
+  },
+  {
+   "id": "c2",
+   "title": {
+    "en": "The Hare and the Tortoise",
+    "uk": "Заєць і черепаха",
+    "ru": "Заяц и черепаха"
+   }
+  }
+ ],
+ "paragraphs": [
+  {
+   "id": "c1.p1",
+   "kind": "text",
+   "sentences": [
+    {
+     "en": "A very hungry Fox saw some bunches of ripe black grapes.",
+     "uk": "Дуже голодна Лисиця побачила кілька гронок стиглого чорного винограду.",
+     "ru": "Очень голодная Лиса увидела несколько гроздей спелого чёрного винограда.",
+     "g": [
+      [
+       "very",
+       "very|adverb",
+       "Дуже",
+       "Очень"
+      ],
+      [
+       "hungry",
+       "hungry|adjective",
+       "голодна",
+       "голодная"
+      ],
+      [
+       "Fox",
+       "fox|noun",
+       "Лисиця",
+       "Лиса"
+      ],
+      [
+       "saw",
+       "see|verb",
+       "побачила",
+       "увидела"
+      ],
+      [
+       "some",
+       "some|determiner",
+       "кілька",
+       "несколько"
+      ],
+      [
+       "bunches",
+       "bunch|noun",
+       "гронок",
+       "гроздей"
+      ],
+      [
+       "ripe",
+       "ripe|adjective",
+       "стиглого",
+       "спелого"
+      ],
+      [
+       "black",
+       "black|adjective",
+       "чорного",
+       "чёрного"
+      ],
+      [
+       "grapes",
+       "grape|noun",
+       "винограду",
+       "винограда"
+      ]
+     ]
+    },
+    {
+     "en": "They were hanging from a vine high above her head.",
+     "uk": "Вони висіли на виноградній лозі високо над її головою.",
+     "ru": "Они висели на виноградной лозе высоко над её головой.",
+     "g": [
+      [
+       "hanging",
+       "hang|verb",
+       "висіли",
+       "висели"
+      ],
+      [
+       "vine",
+       "vine|noun",
+       "виноградній лозі",
+       "виноградной лозе"
+      ],
+      [
+       "high",
+       "high|adverb",
+       "високо",
+       "высоко"
+      ],
+      [
+       "above",
+       "above|preposition",
+       "над",
+       "над"
+      ],
+      [
+       "head",
+       "head|noun",
+       "головою",
+       "головой"
+      ]
+     ]
+    },
+    {
+     "en": "She tried all her tricks to get them, but it was no use.",
+     "uk": "Вона випробувала всі свої хитрощі, щоб дістати їх, але все було марно.",
+     "ru": "Она испробовала все свои хитрости, чтобы достать их, но всё было напрасно.",
+     "g": [
+      [
+       "tried",
+       "try|verb",
+       "випробувала",
+       "испробовала"
+      ],
+      [
+       "tricks",
+       "trick|noun",
+       "хитрощі",
+       "хитрости"
+      ],
+      [
+       "get",
+       "get|verb",
+       "дістати",
+       "достать"
+      ],
+      [
+       "no use",
+       "no use|idiom",
+       "марно",
+       "напрасно"
+      ]
+     ]
+    },
+    {
+     "en": "She could not reach them.",
+     "uk": "Вона не могла до них дотягнутися.",
+     "ru": "Она не могла до них дотянуться.",
+     "g": [
+      [
+       "reach",
+       "reach|verb",
+       "дотягнутися",
+       "дотянуться"
+      ]
+     ]
+    },
+    {
+     "en": "At last she turned away and hid her disappointment.",
+     "uk": "Нарешті вона відвернулася і приховала своє розчарування.",
+     "ru": "Наконец она отвернулась и скрыла своё разочарование.",
+     "g": [
+      [
+       "At last",
+       "at last|phrase",
+       "Нарешті",
+       "Наконец"
+      ],
+      [
+       "turned away",
+       "turn away|phrasal verb",
+       "відвернулася",
+       "отвернулась"
+      ],
+      [
+       "hid",
+       "hide|verb",
+       "приховала",
+       "скрыла"
+      ],
+      [
+       "disappointment",
+       "disappointment|noun",
+       "розчарування",
+       "разочарование"
+      ]
+     ]
+    },
+    {
+     "en": "\"The grapes are sour,\" she said.",
+     "uk": "«Виноград кислий», — сказала вона.",
+     "ru": "«Виноград кислый», — сказала она.",
+     "g": [
+      [
+       "grapes",
+       "grape|noun",
+       "Виноград",
+       "Виноград"
+      ],
+      [
+       "sour",
+       "sour|adjective",
+       "кислий",
+       "кислый"
+      ],
+      [
+       "said",
+       "say|verb",
+       "сказала",
+       "сказала"
+      ]
+     ]
+    },
+    {
+     "en": "\"They are not ripe, as I thought.\"",
+     "uk": "«Він не стиглий, як я думала».",
+     "ru": "«Он не спелый, как я думала».",
+     "g": [
+      [
+       "ripe",
+       "ripe|adjective",
+       "стиглий",
+       "спелый"
+      ],
+      [
+       "thought",
+       "think|verb",
+       "думала",
+       "думала"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c2.p1",
+   "kind": "text",
+   "sentences": [
+    {
+     "en": "One day a Hare laughed at the short legs and slow walk of the Tortoise.",
+     "uk": "Одного разу Заєць посміявся з коротких лап і повільної ходи Черепахи.",
+     "ru": "Однажды Заяц посмеялся над короткими лапами и медленной походкой Черепахи.",
+     "g": [
+      [
+       "One day",
+       "one day|phrase",
+       "Одного разу",
+       "Однажды"
+      ],
+      [
+       "Hare",
+       "hare|noun",
+       "Заєць",
+       "Заяц"
+      ],
+      [
+       "laughed at",
+       "laugh at|phrasal verb",
+       "посміявся з",
+       "посмеялся над"
+      ],
+      [
+       "short",
+       "short|adjective",
+       "коротких",
+       "короткими"
+      ],
+      [
+       "legs",
+       "leg|noun",
+       "лап",
+       "лапами"
+      ],
+      [
+       "slow",
+       "slow|adjective",
+       "повільної",
+       "медленной"
+      ],
+      [
+       "walk",
+       "walk|noun",
+       "ходи",
+       "походкой"
+      ],
+      [
+       "Tortoise",
+       "tortoise|noun",
+       "Черепахи",
+       "Черепахи"
+      ]
+     ]
+    },
+    {
+     "en": "The Tortoise laughed too and answered: \"You may be as fast as the wind, but I will beat you in a race.\"",
+     "uk": "Черепаха теж засміялася і відповіла: «Хай ти швидкий, як вітер, але я переможу тебе в перегонах».",
+     "ru": "Черепаха тоже засмеялась и ответила: «Пусть ты быстрый, как ветер, но я обгоню тебя в гонке».",
+     "g": [
+      [
+       "Tortoise",
+       "tortoise|noun",
+       "Черепаха",
+       "Черепаха"
+      ],
+      [
+       "laughed",
+       "laugh|verb",
+       "засміялася",
+       "засмеялась"
+      ],
+      [
+       "too",
+       "too|adverb",
+       "теж",
+       "тоже"
+      ],
+      [
+       "answered",
+       "answer|verb",
+       "відповіла",
+       "ответила"
+      ],
+      [
+       "may",
+       "may|verb",
+       "хай",
+       "пусть"
+      ],
+      [
+       "fast",
+       "fast|adjective",
+       "швидкий",
+       "быстрый"
+      ],
+      [
+       "wind",
+       "wind|noun",
+       "вітер",
+       "ветер"
+      ],
+      [
+       "beat",
+       "beat|verb",
+       "переможу",
+       "обгоню"
+      ],
+      [
+       "race",
+       "race|noun",
+       "перегонах",
+       "гонке"
+      ]
+     ]
+    },
+    {
+     "en": "The Hare thought this was impossible, but he agreed.",
+     "uk": "Заєць вважав, що це неможливо, але погодився.",
+     "ru": "Заяц считал, что это невозможно, но согласился.",
+     "g": [
+      [
+       "Hare",
+       "hare|noun",
+       "Заєць",
+       "Заяц"
+      ],
+      [
+       "thought",
+       "think|verb",
+       "вважав",
+       "считал"
+      ],
+      [
+       "impossible",
+       "impossible|adjective",
+       "неможливо",
+       "невозможно"
+      ],
+      [
+       "agreed",
+       "agree|verb",
+       "погодився",
+       "согласился"
+      ]
+     ]
+    },
+    {
+     "en": "They decided that the Fox would choose the way and the finish.",
+     "uk": "Вони вирішили, що Лисиця вибере дорогу і фініш.",
+     "ru": "Они решили, что Лиса выберет дорогу и финиш.",
+     "g": [
+      [
+       "decided",
+       "decide|verb",
+       "вирішили",
+       "решили"
+      ],
+      [
+       "Fox",
+       "fox|noun",
+       "Лисиця",
+       "Лиса"
+      ],
+      [
+       "choose",
+       "choose|verb",
+       "вибере",
+       "выберет"
+      ],
+      [
+       "way",
+       "way|noun",
+       "дорогу",
+       "дорогу"
+      ],
+      [
+       "finish",
+       "finish|noun",
+       "фініш",
+       "финиш"
+      ]
+     ]
+    },
+    {
+     "en": "On the day of the race they started together.",
+     "uk": "У день перегонів вони стартували разом.",
+     "ru": "В день гонки они стартовали вместе.",
+     "g": [
+      [
+       "day",
+       "day|noun",
+       "день",
+       "день"
+      ],
+      [
+       "race",
+       "race|noun",
+       "перегонів",
+       "гонки"
+      ],
+      [
+       "started",
+       "start|verb",
+       "стартували",
+       "стартовали"
+      ],
+      [
+       "together",
+       "together|adverb",
+       "разом",
+       "вместе"
+      ]
+     ]
+    },
+    {
+     "en": "The Tortoise never stopped for a moment.",
+     "uk": "Черепаха ні на мить не зупинялася.",
+     "ru": "Черепаха ни на миг не останавливалась.",
+     "g": [
+      [
+       "Tortoise",
+       "tortoise|noun",
+       "Черепаха",
+       "Черепаха"
+      ],
+      [
+       "never",
+       "never|adverb",
+       "ні ... не",
+       "ни ... не"
+      ],
+      [
+       "stopped",
+       "stop|verb",
+       "зупинялася",
+       "останавливалась"
+      ],
+      [
+       "moment",
+       "moment|noun",
+       "мить",
+       "миг"
+      ]
+     ]
+    },
+    {
+     "en": "She walked slowly but steadily straight to the end.",
+     "uk": "Вона йшла повільно, але впевнено, прямо до кінця.",
+     "ru": "Она шла медленно, но уверенно, прямо до конца.",
+     "g": [
+      [
+       "walked",
+       "walk|verb",
+       "йшла",
+       "шла"
+      ],
+      [
+       "slowly",
+       "slowly|adverb",
+       "повільно",
+       "медленно"
+      ],
+      [
+       "steadily",
+       "steadily|adverb",
+       "впевнено",
+       "уверенно"
+      ],
+      [
+       "straight",
+       "straight|adverb",
+       "прямо",
+       "прямо"
+      ],
+      [
+       "end",
+       "end|noun",
+       "кінця",
+       "конца"
+      ]
+     ]
+    },
+    {
+     "en": "The Hare lay down by the road and fell fast asleep.",
+     "uk": "Заєць ліг біля дороги і міцно заснув.",
+     "ru": "Заяц лёг у дороги и крепко уснул.",
+     "g": [
+      [
+       "Hare",
+       "hare|noun",
+       "Заєць",
+       "Заяц"
+      ],
+      [
+       "lay down",
+       "lie down|phrasal verb",
+       "ліг",
+       "лёг"
+      ],
+      [
+       "road",
+       "road|noun",
+       "дороги",
+       "дороги"
+      ],
+      [
+       "fell fast asleep",
+       "fall fast asleep|idiom",
+       "міцно заснув",
+       "крепко уснул"
+      ]
+     ]
+    },
+    {
+     "en": "When he finally woke up, he ran as fast as he could.",
+     "uk": "Коли він нарешті прокинувся, то побіг так швидко, як тільки міг.",
+     "ru": "Когда он наконец проснулся, то побежал так быстро, как только мог.",
+     "g": [
+      [
+       "finally",
+       "finally|adverb",
+       "нарешті",
+       "наконец"
+      ],
+      [
+       "woke up",
+       "wake up|phrasal verb",
+       "прокинувся",
+       "проснулся"
+      ],
+      [
+       "ran",
+       "run|verb",
+       "побіг",
+       "побежал"
+      ],
+      [
+       "fast",
+       "fast|adverb",
+       "швидко",
+       "быстро"
+      ]
+     ]
+    },
+    {
+     "en": "But the Tortoise was already at the finish, resting comfortably after her hard work.",
+     "uk": "Але Черепаха вже була на фініші й зручно відпочивала після важкої праці.",
+     "ru": "Но Черепаха уже была на финише и удобно отдыхала после тяжёлой работы.",
+     "g": [
+      [
+       "Tortoise",
+       "tortoise|noun",
+       "Черепаха",
+       "Черепаха"
+      ],
+      [
+       "already",
+       "already|adverb",
+       "вже",
+       "уже"
+      ],
+      [
+       "finish",
+       "finish|noun",
+       "фініші",
+       "финише"
+      ],
+      [
+       "resting",
+       "rest|verb",
+       "відпочивала",
+       "отдыхала"
+      ],
+      [
+       "comfortably",
+       "comfortably|adverb",
+       "зручно",
+       "удобно"
+      ],
+      [
+       "after",
+       "after|preposition",
+       "після",
+       "после"
+      ],
+      [
+       "hard",
+       "hard|adjective",
+       "важкої",
+       "тяжёлой"
+      ],
+      [
+       "work",
+       "work|noun",
+       "праці",
+       "работы"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c2.p2",
+   "kind": "quote",
+   "sentences": [
+    {
+     "en": "Slow but steady wins the race.",
+     "uk": "Хто йде повільно, але впевнено, той перемагає.",
+     "ru": "Тише едешь — дальше будешь.",
+     "g": [
+      [
+       "Slow but steady wins the race",
+       "slow but steady wins the race|idiom",
+       "Хто йде повільно, але впевнено, той перемагає",
+       "Тише едешь — дальше будешь"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "lexicon": {
+  "very|adverb": {
+   "lemma": "very",
+   "pos": "adverb",
+   "uk": "дуже",
+   "ru": "очень",
+   "senses": [
+    {
+     "en": "to a high degree",
+     "uk": "дуже",
+     "ru": "очень"
+    }
+   ],
+   "level": "A1"
+  },
+  "hungry|adjective": {
+   "lemma": "hungry",
+   "pos": "adjective",
+   "uk": "голодний",
+   "ru": "голодный",
+   "senses": [
+    {
+     "en": "wanting or needing food",
+     "uk": "голодний",
+     "ru": "голодный"
+    }
+   ],
+   "level": "A1"
+  },
+  "fox|noun": {
+   "lemma": "fox",
+   "pos": "noun",
+   "uk": "лисиця, лис",
+   "ru": "лиса, лис",
+   "senses": [
+    {
+     "en": "a wild animal like a dog with red fur and a thick tail",
+     "uk": "лисиця",
+     "ru": "лиса"
+    }
+   ],
+   "level": "A2",
+   "forms": [
+    "foxes"
+   ]
+  },
+  "see|verb": {
+   "lemma": "see",
+   "pos": "verb",
+   "uk": "бачити; розуміти",
+   "ru": "видеть; понимать",
+   "senses": [
+    {
+     "en": "to notice with your eyes",
+     "uk": "бачити",
+     "ru": "видеть"
+    },
+    {
+     "en": "to understand",
+     "uk": "розуміти",
+     "ru": "понимать"
+    }
+   ],
+   "level": "A1",
+   "forms": [
+    "saw",
+    "seen"
+   ]
+  },
+  "some|determiner": {
+   "lemma": "some",
+   "pos": "determiner",
+   "uk": "кілька; деякий",
+   "ru": "несколько; некоторый",
+   "senses": [
+    {
+     "en": "an amount or number that is not exact",
+     "uk": "кілька, трохи",
+     "ru": "несколько, немного"
+    }
+   ],
+   "level": "A1"
+  },
+  "bunch|noun": {
+   "lemma": "bunch",
+   "pos": "noun",
+   "uk": "гроно; в'язка; букет",
+   "ru": "гроздь; связка; букет",
+   "senses": [
+    {
+     "en": "a group of things growing or held together",
+     "uk": "гроно, в'язка",
+     "ru": "гроздь, связка"
+    }
+   ],
+   "level": "B1",
+   "forms": [
+    "bunches"
+   ]
+  },
+  "ripe|adjective": {
+   "lemma": "ripe",
+   "pos": "adjective",
+   "uk": "стиглий",
+   "ru": "спелый",
+   "senses": [
+    {
+     "en": "ready to be eaten",
+     "uk": "стиглий",
+     "ru": "спелый"
+    }
+   ],
+   "level": "B1"
+  },
+  "black|adjective": {
+   "lemma": "black",
+   "pos": "adjective",
+   "uk": "чорний",
+   "ru": "чёрный",
+   "senses": [
+    {
+     "en": "of the darkest colour",
+     "uk": "чорний",
+     "ru": "чёрный"
+    }
+   ],
+   "level": "A1"
+  },
+  "grape|noun": {
+   "lemma": "grape",
+   "pos": "noun",
+   "uk": "виноград (ягода)",
+   "ru": "виноград (ягода)",
+   "senses": [
+    {
+     "en": "a small round green or purple fruit that grows in bunches",
+     "uk": "виноградина; виноград",
+     "ru": "виноградина; виноград"
+    }
+   ],
+   "level": "A2"
+  },
+  "hang|verb": {
+   "lemma": "hang",
+   "pos": "verb",
+   "uk": "висіти; вішати",
+   "ru": "висеть; вешать",
+   "senses": [
+    {
+     "en": "to be fixed at the top so the lower part is free",
+     "uk": "висіти",
+     "ru": "висеть"
+    },
+    {
+     "en": "to put something on a hook",
+     "uk": "вішати",
+     "ru": "вешать"
+    }
+   ],
+   "level": "A2",
+   "forms": [
+    "hung"
+   ]
+  },
+  "vine|noun": {
+   "lemma": "vine",
+   "pos": "noun",
+   "uk": "виноградна лоза; ліана",
+   "ru": "виноградная лоза; лиана",
+   "senses": [
+    {
+     "en": "a plant that climbs, especially one that grapes grow on",
+     "uk": "виноградна лоза",
+     "ru": "виноградная лоза"
+    }
+   ],
+   "level": "B2"
+  },
+  "high|adverb": {
+   "lemma": "high",
+   "pos": "adverb",
+   "uk": "високо",
+   "ru": "высоко",
+   "senses": [
+    {
+     "en": "at or to a high level",
+     "uk": "високо",
+     "ru": "высоко"
+    }
+   ],
+   "level": "A2"
+  },
+  "above|preposition": {
+   "lemma": "above",
+   "pos": "preposition",
+   "uk": "над; вище",
+   "ru": "над; выше",
+   "senses": [
+    {
+     "en": "in a higher position than",
+     "uk": "над",
+     "ru": "над"
+    }
+   ],
+   "level": "A2"
+  },
+  "head|noun": {
+   "lemma": "head",
+   "pos": "noun",
+   "uk": "голова; керівник",
+   "ru": "голова; руководитель",
+   "senses": [
+    {
+     "en": "the top part of the body",
+     "uk": "голова",
+     "ru": "голова"
+    },
+    {
+     "en": "the leader of a group",
+     "uk": "керівник",
+     "ru": "руководитель"
+    }
+   ],
+   "level": "A1"
+  },
+  "try|verb": {
+   "lemma": "try",
+   "pos": "verb",
+   "uk": "пробувати; намагатися",
+   "ru": "пробовать; стараться",
+   "senses": [
+    {
+     "en": "to make an effort to do something",
+     "uk": "намагатися",
+     "ru": "стараться"
+    },
+    {
+     "en": "to test something",
+     "uk": "пробувати",
+     "ru": "пробовать"
+    }
+   ],
+   "level": "A1",
+   "forms": [
+    "tried"
+   ]
+  },
+  "trick|noun": {
+   "lemma": "trick",
+   "pos": "noun",
+   "uk": "хитрість; фокус",
+   "ru": "хитрость; фокус",
+   "senses": [
+    {
+     "en": "a clever action to get what you want",
+     "uk": "хитрість",
+     "ru": "хитрость"
+    },
+    {
+     "en": "a magic act",
+     "uk": "фокус",
+     "ru": "фокус"
+    }
+   ],
+   "level": "B1"
+  },
+  "get|verb": {
+   "lemma": "get",
+   "pos": "verb",
+   "uk": "отримувати; діставати; ставати",
+   "ru": "получать; доставать; становиться",
+   "senses": [
+    {
+     "en": "to obtain or reach something",
+     "uk": "діставати, отримувати",
+     "ru": "доставать, получать"
+    },
+    {
+     "en": "to become",
+     "uk": "ставати",
+     "ru": "становиться"
+    }
+   ],
+   "level": "A1",
+   "forms": [
+    "got"
+   ]
+  },
+  "no use|idiom": {
+   "lemma": "no use",
+   "pos": "idiom",
+   "uk": "марно, нема сенсу",
+   "ru": "бесполезно, напрасно",
+   "senses": [
+    {
+     "en": "not helpful; it does not work",
+     "uk": "марно",
+     "ru": "напрасно"
+    }
+   ],
+   "level": "B1"
+  },
+  "reach|verb": {
+   "lemma": "reach",
+   "pos": "verb",
+   "uk": "дотягнутися; досягати",
+   "ru": "дотянуться; достигать",
+   "senses": [
+    {
+     "en": "to stretch your arm to touch something",
+     "uk": "дотягнутися",
+     "ru": "дотянуться"
+    },
+    {
+     "en": "to arrive at a place",
+     "uk": "досягати",
+     "ru": "достигать"
+    }
+   ],
+   "level": "A2"
+  },
+  "at last|phrase": {
+   "lemma": "at last",
+   "pos": "phrase",
+   "uk": "нарешті",
+   "ru": "наконец",
+   "senses": [
+    {
+     "en": "after a long time",
+     "uk": "нарешті",
+     "ru": "наконец"
+    }
+   ],
+   "level": "A2"
+  },
+  "turn away|phrasal verb": {
+   "lemma": "turn away",
+   "pos": "phrasal verb",
+   "uk": "відвертатися; не впускати",
+   "ru": "отворачиваться; не пускать",
+   "senses": [
+    {
+     "en": "to turn your face or body away",
+     "uk": "відвертатися",
+     "ru": "отворачиваться"
+    }
+   ],
+   "level": "B1",
+   "forms": [
+    "turned away"
+   ]
+  },
+  "hide|verb": {
+   "lemma": "hide",
+   "pos": "verb",
+   "uk": "ховати; приховувати",
+   "ru": "прятать; скрывать",
+   "senses": [
+    {
+     "en": "to put something where no one can see it",
+     "uk": "ховати",
+     "ru": "прятать"
+    },
+    {
+     "en": "to not show a feeling",
+     "uk": "приховувати",
+     "ru": "скрывать"
+    }
+   ],
+   "level": "A2",
+   "forms": [
+    "hid",
+    "hidden"
+   ]
+  },
+  "disappointment|noun": {
+   "lemma": "disappointment",
+   "pos": "noun",
+   "uk": "розчарування",
+   "ru": "разочарование",
+   "senses": [
+    {
+     "en": "sadness because something was not as good as you hoped",
+     "uk": "розчарування",
+     "ru": "разочарование"
+    }
+   ],
+   "level": "B1"
+  },
+  "sour|adjective": {
+   "lemma": "sour",
+   "pos": "adjective",
+   "uk": "кислий",
+   "ru": "кислый",
+   "senses": [
+    {
+     "en": "having a sharp taste like a lemon",
+     "uk": "кислий",
+     "ru": "кислый"
+    }
+   ],
+   "level": "B1"
+  },
+  "say|verb": {
+   "lemma": "say",
+   "pos": "verb",
+   "uk": "казати; говорити",
+   "ru": "говорить; сказать",
+   "senses": [
+    {
+     "en": "to speak words",
+     "uk": "казати, сказати",
+     "ru": "говорить, сказать"
+    }
+   ],
+   "level": "A1",
+   "forms": [
+    "said"
+   ]
+  },
+  "think|verb": {
+   "lemma": "think",
+   "pos": "verb",
+   "uk": "думати; вважати",
+   "ru": "думать; считать",
+   "senses": [
+    {
+     "en": "to have an idea or opinion",
+     "uk": "вважати",
+     "ru": "считать"
+    },
+    {
+     "en": "to use your mind",
+     "uk": "думати",
+     "ru": "думать"
+    }
+   ],
+   "level": "A1",
+   "forms": [
+    "thought"
+   ]
+  },
+  "one day|phrase": {
+   "lemma": "one day",
+   "pos": "phrase",
+   "uk": "одного разу; колись",
+   "ru": "однажды; когда-нибудь",
+   "senses": [
+    {
+     "en": "on a day in the past",
+     "uk": "одного разу",
+     "ru": "однажды"
+    },
+    {
+     "en": "at some time in the future",
+     "uk": "колись",
+     "ru": "когда-нибудь"
+    }
+   ],
+   "level": "A2"
+  },
+  "hare|noun": {
+   "lemma": "hare",
+   "pos": "noun",
+   "uk": "заєць",
+   "ru": "заяц",
+   "senses": [
+    {
+     "en": "an animal like a big rabbit with long ears that runs very fast",
+     "uk": "заєць",
+     "ru": "заяц"
+    }
+   ],
+   "level": "B2"
+  },
+  "laugh at|phrasal verb": {
+   "lemma": "laugh at",
+   "pos": "phrasal verb",
+   "uk": "сміятися з; глузувати",
+   "ru": "смеяться над; насмехаться",
+   "senses": [
+    {
+     "en": "to make fun of someone",
+     "uk": "сміятися з, глузувати",
+     "ru": "смеяться над, насмехаться"
+    }
+   ],
+   "level": "B1",
+   "forms": [
+    "laughed at"
+   ]
+  },
+  "short|adjective": {
+   "lemma": "short",
+   "pos": "adjective",
+   "uk": "короткий; низький",
+   "ru": "короткий; низкий",
+   "senses": [
+    {
+     "en": "small in length",
+     "uk": "короткий",
+     "ru": "короткий"
+    },
+    {
+     "en": "not tall",
+     "uk": "низький",
+     "ru": "невысокий"
+    }
+   ],
+   "level": "A1"
+  },
+  "leg|noun": {
+   "lemma": "leg",
+   "pos": "noun",
+   "uk": "нога; лапа",
+   "ru": "нога; лапа",
+   "senses": [
+    {
+     "en": "one of the long parts of the body used for walking",
+     "uk": "нога, лапа",
+     "ru": "нога, лапа"
+    }
+   ],
+   "level": "A1"
+  },
+  "slow|adjective": {
+   "lemma": "slow",
+   "pos": "adjective",
+   "uk": "повільний",
+   "ru": "медленный",
+   "senses": [
+    {
+     "en": "not fast",
+     "uk": "повільний",
+     "ru": "медленный"
+    }
+   ],
+   "level": "A1"
+  },
+  "walk|noun": {
+   "lemma": "walk",
+   "pos": "noun",
+   "uk": "хода; прогулянка",
+   "ru": "походка; прогулка",
+   "senses": [
+    {
+     "en": "a way of walking",
+     "uk": "хода",
+     "ru": "походка"
+    },
+    {
+     "en": "a trip on foot",
+     "uk": "прогулянка",
+     "ru": "прогулка"
+    }
+   ],
+   "level": "A1"
+  },
+  "tortoise|noun": {
+   "lemma": "tortoise",
+   "pos": "noun",
+   "uk": "черепаха (суходільна)",
+   "ru": "черепаха (сухопутная)",
+   "senses": [
+    {
+     "en": "a slow animal with a hard shell that lives on land",
+     "uk": "черепаха",
+     "ru": "черепаха"
+    }
+   ],
+   "level": "B2"
+  },
+  "laugh|verb": {
+   "lemma": "laugh",
+   "pos": "verb",
+   "uk": "сміятися",
+   "ru": "смеяться",
+   "senses": [
+    {
+     "en": "to make sounds that show you are happy or think something is funny",
+     "uk": "сміятися",
+     "ru": "смеяться"
+    }
+   ],
+   "level": "A1"
+  },
+  "too|adverb": {
+   "lemma": "too",
+   "pos": "adverb",
+   "uk": "теж; занадто",
+   "ru": "тоже; слишком",
+   "senses": [
+    {
+     "en": "also",
+     "uk": "теж",
+     "ru": "тоже"
+    },
+    {
+     "en": "more than needed",
+     "uk": "занадто",
+     "ru": "слишком"
+    }
+   ],
+   "level": "A1"
+  },
+  "answer|verb": {
+   "lemma": "answer",
+   "pos": "verb",
+   "uk": "відповідати",
+   "ru": "отвечать",
+   "senses": [
+    {
+     "en": "to say something when someone asks you",
+     "uk": "відповідати",
+     "ru": "отвечать"
+    }
+   ],
+   "level": "A1"
+  },
+  "may|verb": {
+   "lemma": "may",
+   "pos": "verb",
+   "uk": "могти (можливо); хай",
+   "ru": "мочь (возможно); пусть",
+   "senses": [
+    {
+     "en": "used to say something is possible",
+     "uk": "може, можливо",
+     "ru": "может, возможно"
+    },
+    {
+     "en": "used to allow",
+     "uk": "можна",
+     "ru": "можно"
+    }
+   ],
+   "level": "A2",
+   "forms": [
+    "might"
+   ]
+  },
+  "fast|adjective": {
+   "lemma": "fast",
+   "pos": "adjective",
+   "uk": "швидкий",
+   "ru": "быстрый",
+   "senses": [
+    {
+     "en": "moving quickly",
+     "uk": "швидкий",
+     "ru": "быстрый"
+    }
+   ],
+   "level": "A1",
+   "forms": [
+    "faster",
+    "fastest"
+   ]
+  },
+  "wind|noun": {
+   "lemma": "wind",
+   "pos": "noun",
+   "uk": "вітер",
+   "ru": "ветер",
+   "senses": [
+    {
+     "en": "air that moves",
+     "uk": "вітер",
+     "ru": "ветер"
+    }
+   ],
+   "level": "A2"
+  },
+  "beat|verb": {
+   "lemma": "beat",
+   "pos": "verb",
+   "uk": "перемагати; бити",
+   "ru": "побеждать; бить",
+   "senses": [
+    {
+     "en": "to win against someone",
+     "uk": "перемагати",
+     "ru": "побеждать"
+    },
+    {
+     "en": "to hit many times",
+     "uk": "бити",
+     "ru": "бить"
+    }
+   ],
+   "level": "B1",
+   "forms": [
+    "beat",
+    "beaten"
+   ]
+  },
+  "race|noun": {
+   "lemma": "race",
+   "pos": "noun",
+   "uk": "перегони; раса",
+   "ru": "гонка; раса",
+   "senses": [
+    {
+     "en": "a competition to see who is fastest",
+     "uk": "перегони",
+     "ru": "гонка"
+    }
+   ],
+   "level": "A2"
+  },
+  "impossible|adjective": {
+   "lemma": "impossible",
+   "pos": "adjective",
+   "uk": "неможливий",
+   "ru": "невозможный",
+   "senses": [
+    {
+     "en": "that cannot happen or be done",
+     "uk": "неможливий",
+     "ru": "невозможный"
+    }
+   ],
+   "level": "A2"
+  },
+  "agree|verb": {
+   "lemma": "agree",
+   "pos": "verb",
+   "uk": "погоджуватися",
+   "ru": "соглашаться",
+   "senses": [
+    {
+     "en": "to say yes to an idea",
+     "uk": "погоджуватися",
+     "ru": "соглашаться"
+    }
+   ],
+   "level": "A2"
+  },
+  "decide|verb": {
+   "lemma": "decide",
+   "pos": "verb",
+   "uk": "вирішувати",
+   "ru": "решать",
+   "senses": [
+    {
+     "en": "to choose what to do after thinking",
+     "uk": "вирішувати",
+     "ru": "решать"
+    }
+   ],
+   "level": "A2"
+  },
+  "choose|verb": {
+   "lemma": "choose",
+   "pos": "verb",
+   "uk": "вибирати",
+   "ru": "выбирать",
+   "senses": [
+    {
+     "en": "to pick one from several",
+     "uk": "вибирати",
+     "ru": "выбирать"
+    }
+   ],
+   "level": "A2",
+   "forms": [
+    "chose",
+    "chosen"
+   ]
+  },
+  "way|noun": {
+   "lemma": "way",
+   "pos": "noun",
+   "uk": "шлях, дорога; спосіб",
+   "ru": "путь, дорога; способ",
+   "senses": [
+    {
+     "en": "a road or path",
+     "uk": "дорога, шлях",
+     "ru": "дорога, путь"
+    },
+    {
+     "en": "a method",
+     "uk": "спосіб",
+     "ru": "способ"
+    }
+   ],
+   "level": "A1"
+  },
+  "finish|noun": {
+   "lemma": "finish",
+   "pos": "noun",
+   "uk": "фініш; кінець",
+   "ru": "финиш; конец",
+   "senses": [
+    {
+     "en": "the end of a race",
+     "uk": "фініш",
+     "ru": "финиш"
+    }
+   ],
+   "level": "B1"
+  },
+  "day|noun": {
+   "lemma": "day",
+   "pos": "noun",
+   "uk": "день",
+   "ru": "день",
+   "senses": [
+    {
+     "en": "a period of 24 hours",
+     "uk": "день, доба",
+     "ru": "день, сутки"
+    }
+   ],
+   "level": "A1"
+  },
+  "start|verb": {
+   "lemma": "start",
+   "pos": "verb",
+   "uk": "починати; стартувати",
+   "ru": "начинать; стартовать",
+   "senses": [
+    {
+     "en": "to begin",
+     "uk": "починати",
+     "ru": "начинать"
+    }
+   ],
+   "level": "A1"
+  },
+  "together|adverb": {
+   "lemma": "together",
+   "pos": "adverb",
+   "uk": "разом",
+   "ru": "вместе",
+   "senses": [
+    {
+     "en": "with each other",
+     "uk": "разом",
+     "ru": "вместе"
+    }
+   ],
+   "level": "A1"
+  },
+  "never|adverb": {
+   "lemma": "never",
+   "pos": "adverb",
+   "uk": "ніколи",
+   "ru": "никогда",
+   "senses": [
+    {
+     "en": "not at any time",
+     "uk": "ніколи",
+     "ru": "никогда"
+    }
+   ],
+   "level": "A1"
+  },
+  "stop|verb": {
+   "lemma": "stop",
+   "pos": "verb",
+   "uk": "зупинятися; припиняти",
+   "ru": "останавливаться; прекращать",
+   "senses": [
+    {
+     "en": "to not move any more",
+     "uk": "зупинятися",
+     "ru": "останавливаться"
+    },
+    {
+     "en": "to not do something any more",
+     "uk": "припиняти",
+     "ru": "прекращать"
+    }
+   ],
+   "level": "A1"
+  },
+  "moment|noun": {
+   "lemma": "moment",
+   "pos": "noun",
+   "uk": "мить, момент",
+   "ru": "миг, момент",
+   "senses": [
+    {
+     "en": "a very short time",
+     "uk": "мить",
+     "ru": "миг"
+    }
+   ],
+   "level": "A2"
+  },
+  "walk|verb": {
+   "lemma": "walk",
+   "pos": "verb",
+   "uk": "йти пішки; гуляти",
+   "ru": "идти пешком; гулять",
+   "senses": [
+    {
+     "en": "to move on foot",
+     "uk": "йти пішки",
+     "ru": "идти пешком"
+    }
+   ],
+   "level": "A1"
+  },
+  "slowly|adverb": {
+   "lemma": "slowly",
+   "pos": "adverb",
+   "uk": "повільно",
+   "ru": "медленно",
+   "senses": [
+    {
+     "en": "not quickly",
+     "uk": "повільно",
+     "ru": "медленно"
+    }
+   ],
+   "level": "A2"
+  },
+  "steadily|adverb": {
+   "lemma": "steadily",
+   "pos": "adverb",
+   "uk": "впевнено; рівномірно",
+   "ru": "уверенно; равномерно",
+   "senses": [
+    {
+     "en": "at an even and regular speed",
+     "uk": "рівномірно, без зупинок",
+     "ru": "равномерно, без остановок"
+    }
+   ],
+   "level": "B2"
+  },
+  "straight|adverb": {
+   "lemma": "straight",
+   "pos": "adverb",
+   "uk": "прямо",
+   "ru": "прямо",
+   "senses": [
+    {
+     "en": "in a straight line; directly",
+     "uk": "прямо",
+     "ru": "прямо"
+    }
+   ],
+   "level": "A2"
+  },
+  "end|noun": {
+   "lemma": "end",
+   "pos": "noun",
+   "uk": "кінець",
+   "ru": "конец",
+   "senses": [
+    {
+     "en": "the last part of something",
+     "uk": "кінець",
+     "ru": "конец"
+    }
+   ],
+   "level": "A1"
+  },
+  "lie down|phrasal verb": {
+   "lemma": "lie down",
+   "pos": "phrasal verb",
+   "uk": "лягати",
+   "ru": "ложиться",
+   "senses": [
+    {
+     "en": "to put your body flat to rest",
+     "uk": "лягати",
+     "ru": "ложиться"
+    }
+   ],
+   "level": "A2",
+   "forms": [
+    "lay down",
+    "lain down"
+   ]
+  },
+  "road|noun": {
+   "lemma": "road",
+   "pos": "noun",
+   "uk": "дорога",
+   "ru": "дорога",
+   "senses": [
+    {
+     "en": "a way for cars and people",
+     "uk": "дорога",
+     "ru": "дорога"
+    }
+   ],
+   "level": "A1"
+  },
+  "fall fast asleep|idiom": {
+   "lemma": "fall fast asleep",
+   "pos": "idiom",
+   "uk": "міцно заснути",
+   "ru": "крепко уснуть",
+   "senses": [
+    {
+     "en": "to start sleeping very deeply",
+     "uk": "міцно заснути",
+     "ru": "крепко уснуть"
+    }
+   ],
+   "level": "B1",
+   "forms": [
+    "fell fast asleep"
+   ]
+  },
+  "finally|adverb": {
+   "lemma": "finally",
+   "pos": "adverb",
+   "uk": "нарешті; зрештою",
+   "ru": "наконец; в конце концов",
+   "senses": [
+    {
+     "en": "after a long time",
+     "uk": "нарешті",
+     "ru": "наконец"
+    }
+   ],
+   "level": "A2"
+  },
+  "wake up|phrasal verb": {
+   "lemma": "wake up",
+   "pos": "phrasal verb",
+   "uk": "прокидатися; будити",
+   "ru": "просыпаться; будить",
+   "senses": [
+    {
+     "en": "to stop sleeping",
+     "uk": "прокидатися",
+     "ru": "просыпаться"
+    }
+   ],
+   "level": "A1",
+   "forms": [
+    "woke up",
+    "woken up"
+   ]
+  },
+  "run|verb": {
+   "lemma": "run",
+   "pos": "verb",
+   "uk": "бігти; керувати",
+   "ru": "бежать; управлять",
+   "senses": [
+    {
+     "en": "to move fast on foot",
+     "uk": "бігти",
+     "ru": "бежать"
+    },
+    {
+     "en": "to manage a business",
+     "uk": "керувати",
+     "ru": "управлять"
+    }
+   ],
+   "level": "A1",
+   "forms": [
+    "ran",
+    "run"
+   ]
+  },
+  "fast|adverb": {
+   "lemma": "fast",
+   "pos": "adverb",
+   "uk": "швидко",
+   "ru": "быстро",
+   "senses": [
+    {
+     "en": "quickly",
+     "uk": "швидко",
+     "ru": "быстро"
+    }
+   ],
+   "level": "A1",
+   "forms": [
+    "faster",
+    "fastest"
+   ]
+  },
+  "already|adverb": {
+   "lemma": "already",
+   "pos": "adverb",
+   "uk": "вже",
+   "ru": "уже",
+   "senses": [
+    {
+     "en": "before now or earlier than expected",
+     "uk": "вже",
+     "ru": "уже"
+    }
+   ],
+   "level": "A2"
+  },
+  "rest|verb": {
+   "lemma": "rest",
+   "pos": "verb",
+   "uk": "відпочивати",
+   "ru": "отдыхать",
+   "senses": [
+    {
+     "en": "to relax after activity",
+     "uk": "відпочивати",
+     "ru": "отдыхать"
+    }
+   ],
+   "level": "A2"
+  },
+  "comfortably|adverb": {
+   "lemma": "comfortably",
+   "pos": "adverb",
+   "uk": "зручно",
+   "ru": "удобно",
+   "senses": [
+    {
+     "en": "in a relaxed and pleasant way",
+     "uk": "зручно",
+     "ru": "удобно"
+    }
+   ],
+   "level": "B1"
+  },
+  "after|preposition": {
+   "lemma": "after",
+   "pos": "preposition",
+   "uk": "після",
+   "ru": "после",
+   "senses": [
+    {
+     "en": "later than",
+     "uk": "після",
+     "ru": "после"
+    }
+   ],
+   "level": "A1"
+  },
+  "hard|adjective": {
+   "lemma": "hard",
+   "pos": "adjective",
+   "uk": "важкий; твердий",
+   "ru": "тяжёлый; твёрдый",
+   "senses": [
+    {
+     "en": "needing a lot of effort",
+     "uk": "важкий",
+     "ru": "тяжёлый"
+    },
+    {
+     "en": "solid, not soft",
+     "uk": "твердий",
+     "ru": "твёрдый"
+    }
+   ],
+   "level": "A1"
+  },
+  "work|noun": {
+   "lemma": "work",
+   "pos": "noun",
+   "uk": "робота; праця",
+   "ru": "работа; труд",
+   "senses": [
+    {
+     "en": "effort to do something",
+     "uk": "праця",
+     "ru": "труд"
+    },
+    {
+     "en": "a job",
+     "uk": "робота",
+     "ru": "работа"
+    }
+   ],
+   "level": "A1"
+  },
+  "slow but steady wins the race|idiom": {
+   "lemma": "slow but steady wins the race",
+   "pos": "idiom",
+   "uk": "тихіше їдеш — далі будеш",
+   "ru": "тише едешь — дальше будешь",
+   "senses": [
+    {
+     "en": "patient, steady effort succeeds better than speed",
+     "uk": "наполегливість важливіша за швидкість",
+     "ru": "упорство важнее скорости"
+    }
+   ],
+   "level": "B2"
+  }
+ }
+}

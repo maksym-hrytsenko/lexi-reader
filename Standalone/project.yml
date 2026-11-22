@@ -1,0 +1,70 @@
+# Standalone app around the LexiReader module (the same library the Pocket hub embeds).
+# Generate with `make app` / `make device` from the repository root (xcodegen).
+name: LexiReaderStandalone
+options:
+  deploymentTarget:
+    iOS: "18.0"
+  createIntermediateGroups: true
+  developmentLanguage: uk
+
+packages:
+  pocket-lexi-reader:
+    path: ..
+  pocket-kit:
+    path: ../../pocket-kit
+
+targets:
+  LexiReaderApp:
+    type: application
+    platform: iOS
+    sources:
+      - path: App
+        excludes:
+          - Info.plist
+    configFiles:
+      Debug: Config/App.xcconfig
+      Release: Config/App.xcconfig
+    settings:
+      base:
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1,2"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        GENERATE_INFOPLIST_FILE: NO
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: "Lexi Reader"
+        CFBundleDevelopmentRegion: uk
+        CFBundleLocalizations: [uk, ru, en]
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
+        ITSAppUsesNonExemptEncryption: false
+        LSSupportsOpeningDocumentsInPlace: false
+        CFBundleDocumentTypes:
+          - CFBundleTypeName: "Lexi Reader book"
+            CFBundleTypeRole: Viewer
+            LSHandlerRank: Owner
+            LSItemContentTypes: [com.mgricenko.lexireader.book]
+          - CFBundleTypeName: "E-book"
+            CFBundleTypeRole: Viewer
+            LSHandlerRank: Alternate
+            LSItemContentTypes: [org.idpf.epub-container, com.mgricenko.lexireader.fb2, public.plain-text]
+        UTExportedTypeDeclarations:
+          - UTTypeIdentifier: com.mgricenko.lexireader.book
+            UTTypeDescription: "Lexi Reader book"
+            UTTypeConformsTo: [public.data, public.json]
+            UTTypeTagSpecification:
+              public.filename-extension: [lexibook]
+        UTImportedTypeDeclarations:
+          - UTTypeIdentifier: com.mgricenko.lexireader.fb2
+            UTTypeDescription: "FictionBook"
+            UTTypeConformsTo: [public.data, public.xml]
+            UTTypeTagSpecification:
+              public.filename-extension: [fb2]
+    dependencies:
+      - package: pocket-lexi-reader
+        product: LexiReader
+      - package: pocket-kit
+        product: PocketKit

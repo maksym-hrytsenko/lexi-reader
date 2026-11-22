@@ -1,7 +1,17 @@
 {
-  "id": "margin",
+  "id": "lexi-reader",
   "contract": 1,
-  "product": "Margin",
-  "entry": "MarginModule",
-  "permissions": []
+  "product": "LexiReader",
+  "entry": "LexiReaderModule",
+  "permissions": [],
+  "documentTypes": [
+    {
+      "identifier": "com.mgricenko.lexireader.book",
+      "name": "Lexi Reader book",
+      "extensions": ["lexibook"]
+    }
+  ],
+  "icon": {
+    "image": "Sources/LexiReader/Resources/Media.xcassets/LexiReaderIcon.imageset/LexiReaderIcon.png"
+  }
 }
