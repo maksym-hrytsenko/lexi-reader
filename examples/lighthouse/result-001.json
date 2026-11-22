@@ -1,0 +1,75 @@
+{
+  "chunk": "001",
+  "book": {
+    "title": {"en": "The Lighthouse Keeper", "uk": "Доглядач маяка", "ru": "Смотритель маяка"},
+    "author": {"en": "Lexi Reader", "uk": "Lexi Reader", "ru": "Lexi Reader"}
+  },
+  "chapters": [
+    {"id": "c1", "title": {"en": "Chapter 1. The Lighthouse", "uk": "Розділ 1. Маяк", "ru": "Глава 1. Маяк"}},
+    {"id": "c2", "title": {"en": "Chapter 2. The Guest", "uk": "Розділ 2. Гостя", "ru": "Глава 2. Гостья"}}
+  ],
+  "paragraphs": [
+    {"id": "c1.p1", "kind": "text", "sentences": [
+      {"en": "Old Petro lived in a lighthouse by the sea.",
+       "uk": "Старий Петро жив на маяку біля моря.",
+       "ru": "Старый Пётр жил на маяке у моря.",
+       "g": [["Old", "old|adjective", "Старий", "Старый"], ["Petro", "", "Петро", "Пётр"], ["lived", "live|verb", "жив", "жил"],
+             ["lighthouse", "lighthouse|noun", "маяку", "маяке"], ["sea", "sea|noun", "моря", "моря"]]},
+      {"en": "Every evening he turned on the light for the ships.",
+       "uk": "Щовечора він запалював світло для кораблів.",
+       "ru": "Каждый вечер он зажигал свет для кораблей.",
+       "g": [["Every evening", "every evening|phrase", "Щовечора", "Каждый вечер"], ["turned on", "turn on|phrasal verb", "запалював", "зажигал"],
+             ["light", "light|noun", "світло", "свет"], ["ships", "ship|noun", "кораблів", "кораблей"]]}
+    ]},
+    {"id": "c1.p2", "kind": "text", "sentences": [
+      {"en": "One day a strong storm began.",
+       "uk": "Одного разу почався сильний шторм.",
+       "ru": "Однажды начался сильный шторм.",
+       "g": [["One day", "one day|phrase", "Одного разу", "Однажды"], ["strong", "strong|adjective", "сильний", "сильный"],
+             ["storm", "storm|noun", "шторм", "шторм"], ["began", "begin|verb", "почався", "начался"]]},
+      {"en": "Petro saw a small boat among the waves.",
+       "uk": "Петро побачив маленький човен серед хвиль.",
+       "ru": "Пётр увидел маленькую лодку среди волн.",
+       "g": [["Petro", "", "Петро", "Пётр"], ["saw", "see|verb", "побачив", "увидел"], ["small", "small|adjective", "маленький", "маленькую"],
+             ["boat", "boat|noun", "човен", "лодку"], ["among", "among|preposition", "серед", "среди"], ["waves", "wave|noun", "хвиль", "волн"]]}
+    ]},
+    {"id": "c2.p1", "kind": "text", "sentences": [
+      {"en": "In the morning a girl came to the lighthouse.",
+       "uk": "Уранці до маяка прийшла дівчина.",
+       "ru": "Утром к маяку пришла девушка.",
+       "g": [["morning", "morning|noun", "Уранці", "Утром"], ["girl", "girl|noun", "дівчина", "девушка"],
+             ["came", "come|verb", "прийшла", "пришла"], ["lighthouse", "lighthouse|noun", "маяка", "маяку"]]},
+      {"en": "\"Thank you for saving my life,\" she said.",
+       "uk": "«Дякую, що врятували мені життя», — сказала вона.",
+       "ru": "«Спасибо, что спасли мне жизнь», — сказала она.",
+       "g": [["Thank you", "thank you|phrase", "Дякую", "Спасибо"], ["saving", "save|verb", "врятували", "спасли"],
+             ["life", "life|noun", "життя", "жизнь"], ["said", "say|verb", "сказала", "сказала"]]}
+    ]}
+  ],
+  "lexicon": {
+    "old|adjective": {"lemma": "old", "pos": "adjective", "uk": "старий; давній", "ru": "старый; давний", "senses": [{"en": "having lived for a long time", "uk": "старий (про людину)", "ru": "старый (о человеке)"}, {"en": "made or built long ago", "uk": "давній, старий", "ru": "давний, старый"}], "forms": ["older", "oldest"], "examples": ["My grandfather is very old."], "level": "A1"},
+    "live|verb": {"lemma": "live", "pos": "verb", "uk": "жити; мешкати", "ru": "жить; проживать", "senses": [{"en": "to have your home somewhere", "uk": "жити, мешкати", "ru": "жить, проживать"}, {"en": "to be alive", "uk": "жити, існувати", "ru": "жить, существовать"}], "examples": ["She lives in Kyiv."], "level": "A1"},
+    "lighthouse|noun": {"lemma": "lighthouse", "pos": "noun", "uk": "маяк", "ru": "маяк", "senses": [{"en": "a tower with a strong light that guides ships", "uk": "маяк", "ru": "маяк"}], "examples": ["The lighthouse stands on a rock."], "level": "B1"},
+    "sea|noun": {"lemma": "sea", "pos": "noun", "uk": "море", "ru": "море", "senses": [{"en": "the salt water that covers much of the earth", "uk": "море", "ru": "море"}], "examples": ["We swam in the sea."], "level": "A1"},
+    "every evening|phrase": {"lemma": "every evening", "pos": "phrase", "uk": "щовечора", "ru": "каждый вечер", "senses": [{"en": "on each evening", "uk": "щовечора", "ru": "каждый вечер"}], "examples": ["I read every evening."], "level": "A1"},
+    "turn on|phrasal verb": {"lemma": "turn on", "pos": "phrasal verb", "uk": "вмикати; запалювати", "ru": "включать; зажигать", "senses": [{"en": "to make a light or machine start working", "uk": "вмикати, запалювати", "ru": "включать, зажигать"}], "forms": ["turned on", "turning on"], "examples": ["Turn on the light, please."], "level": "A2"},
+    "light|noun": {"lemma": "light", "pos": "noun", "uk": "світло; лампа", "ru": "свет; лампа", "senses": [{"en": "the brightness that lets you see", "uk": "світло", "ru": "свет"}, {"en": "a lamp", "uk": "лампа, ліхтар", "ru": "лампа, фонарь"}], "examples": ["The light was too bright."], "level": "A1"},
+    "ship|noun": {"lemma": "ship", "pos": "noun", "uk": "корабель; судно", "ru": "корабль; судно", "senses": [{"en": "a large boat that carries people or goods", "uk": "корабель, судно", "ru": "корабль, судно"}], "examples": ["The ship left the port."], "level": "A2"},
+    "one day|phrase": {"lemma": "one day", "pos": "phrase", "uk": "одного разу; колись", "ru": "однажды; когда-нибудь", "senses": [{"en": "on a day in the past", "uk": "одного разу", "ru": "однажды"}, {"en": "at some time in the future", "uk": "колись", "ru": "когда-нибудь"}], "examples": ["One day I will visit Japan."], "level": "A2"},
+    "strong|adjective": {"lemma": "strong", "pos": "adjective", "uk": "сильний; міцний", "ru": "сильный; крепкий", "senses": [{"en": "having great power or force", "uk": "сильний", "ru": "сильный"}, {"en": "not easily broken", "uk": "міцний", "ru": "крепкий"}], "forms": ["stronger", "strongest"], "examples": ["The coffee is very strong."], "level": "A2"},
+    "storm|noun": {"lemma": "storm", "pos": "noun", "uk": "шторм; буря", "ru": "шторм; буря", "senses": [{"en": "very bad weather with strong wind and rain", "uk": "шторм, буря", "ru": "шторм, буря"}], "examples": ["The storm broke many trees."], "level": "A2"},
+    "begin|verb": {"lemma": "begin", "pos": "verb", "uk": "починати(ся)", "ru": "начинать(ся)", "senses": [{"en": "to start", "uk": "починати(ся)", "ru": "начинать(ся)"}], "forms": ["began", "begun"], "examples": ["The lesson begins at nine."], "level": "A1"},
+    "see|verb": {"lemma": "see", "pos": "verb", "uk": "бачити; розуміти", "ru": "видеть; понимать", "senses": [{"en": "to notice with your eyes", "uk": "бачити", "ru": "видеть"}, {"en": "to understand", "uk": "розуміти", "ru": "понимать"}], "forms": ["saw", "seen"], "examples": ["I see what you mean."], "level": "A1"},
+    "small|adjective": {"lemma": "small", "pos": "adjective", "uk": "малий; маленький", "ru": "маленький; небольшой", "senses": [{"en": "little in size", "uk": "маленький", "ru": "маленький"}], "forms": ["smaller", "smallest"], "examples": ["They live in a small town."], "level": "A1"},
+    "boat|noun": {"lemma": "boat", "pos": "noun", "uk": "човен", "ru": "лодка", "senses": [{"en": "a small vehicle for travelling on water", "uk": "човен", "ru": "лодка"}], "examples": ["We went fishing in a boat."], "level": "A1"},
+    "among|preposition": {"lemma": "among", "pos": "preposition", "uk": "серед; між", "ru": "среди; между", "senses": [{"en": "in the middle of a group", "uk": "серед", "ru": "среди"}], "examples": ["She was among friends."], "level": "B1"},
+    "wave|noun": {"lemma": "wave", "pos": "noun", "uk": "хвиля; помах", "ru": "волна; взмах", "senses": [{"en": "a raised line of water on the sea", "uk": "хвиля", "ru": "волна"}, {"en": "a movement of the hand", "uk": "помах рукою", "ru": "взмах рукой"}], "examples": ["The waves were very high."], "level": "A2"},
+    "morning|noun": {"lemma": "morning", "pos": "noun", "uk": "ранок", "ru": "утро", "senses": [{"en": "the early part of the day", "uk": "ранок", "ru": "утро"}], "examples": ["I run every morning."], "level": "A1"},
+    "girl|noun": {"lemma": "girl", "pos": "noun", "uk": "дівчина; дівчинка", "ru": "девушка; девочка", "senses": [{"en": "a female child or young woman", "uk": "дівчина, дівчинка", "ru": "девушка, девочка"}], "examples": ["The girl smiled."], "level": "A1"},
+    "come|verb": {"lemma": "come", "pos": "verb", "uk": "приходити; приїжджати", "ru": "приходить; приезжать", "senses": [{"en": "to move towards a place", "uk": "приходити, приїжджати", "ru": "приходить, приезжать"}], "forms": ["came", "come"], "examples": ["Come here, please."], "level": "A1"},
+    "thank you|phrase": {"lemma": "thank you", "pos": "phrase", "uk": "дякую", "ru": "спасибо", "senses": [{"en": "words to show you are grateful", "uk": "дякую", "ru": "спасибо"}], "examples": ["Thank you for the gift."], "level": "A1"},
+    "save|verb": {"lemma": "save", "pos": "verb", "uk": "рятувати; зберігати; заощаджувати", "ru": "спасать; сохранять; копить", "senses": [{"en": "to keep someone from danger", "uk": "рятувати", "ru": "спасать"}, {"en": "to keep money for later", "uk": "заощаджувати", "ru": "копить"}, {"en": "to store data on a computer", "uk": "зберігати", "ru": "сохранять"}], "examples": ["The doctor saved his life.", "Save the file before you close it."], "level": "A2"},
+    "life|noun": {"lemma": "life", "pos": "noun", "uk": "життя", "ru": "жизнь", "senses": [{"en": "the state of being alive", "uk": "життя", "ru": "жизнь"}], "forms": ["lives"], "examples": ["She had a long and happy life."], "level": "A1"},
+    "say|verb": {"lemma": "say", "pos": "verb", "uk": "казати; говорити", "ru": "говорить; сказать", "senses": [{"en": "to speak words", "uk": "казати, сказати", "ru": "говорить, сказать"}], "forms": ["said"], "examples": ["What did you say?"], "level": "A1"}
+  }
+}
