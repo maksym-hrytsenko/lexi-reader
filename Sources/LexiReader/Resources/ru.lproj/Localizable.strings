@@ -30,7 +30,7 @@
 "lexi-reader.foreign.words" = "Слов";
 "lexi-reader.foreign.explain" = "Украинскую или русскую книгу сначала нужно перевести на английский и адаптировать под уровень.";
 "lexi-reader.foreign.subscription" = "Основной путь: через подписку на Mac";
-"lexi-reader.foreign.subscription.steps" = "Передай файл в Claude Code в папке pocket-lexi-reader (команда /prepare-book) или работай в чате по инструкции docs/TRANSLATION_WORKFLOW.md. Готовый .lexibook открой в Lexi Reader.";
+"lexi-reader.foreign.subscription.steps" = "Передай файл в Claude Code в папке lexi-reader (команда /prepare-book) или работай в чате по инструкции docs/TRANSLATION_WORKFLOW.md. Готовый .lexibook открой в Lexi Reader.";
 "lexi-reader.foreign.api" = "Подготовить через API…";
 "lexi-reader.foreign.api.noKey" = "Чтобы подготовить книгу в приложении, укажи ключ API в настройках.";
 "lexi-reader.foreign.api.hint" = "Дополнительная опция: платно, по цене выбранной модели.";

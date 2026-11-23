@@ -9,7 +9,7 @@ DERIVED = .build/standalone
 .PHONY: test app device project lexi icon
 
 test:
-	xcodebuild test -scheme pocket-lexi-reader -destination 'platform=iOS Simulator,name=$(SIM)' -derivedDataPath .build/xcode -quiet
+	xcodebuild test -scheme lexi-reader -destination 'platform=iOS Simulator,name=$(SIM)' -derivedDataPath .build/xcode -quiet
 	python3 -m py_compile tools/lexi.py
 
 project:

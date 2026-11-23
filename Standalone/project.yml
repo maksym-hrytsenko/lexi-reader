@@ -8,7 +8,7 @@ options:
   developmentLanguage: uk
 
 packages:
-  pocket-lexi-reader:
+  lexi-reader:
     path: ..
   pocket-kit:
     path: ../../pocket-kit
@@ -64,7 +64,7 @@ targets:
             UTTypeTagSpecification:
               public.filename-extension: [fb2]
     dependencies:
-      - package: pocket-lexi-reader
+      - package: lexi-reader
         product: LexiReader
       - package: pocket-kit
         product: PocketKit

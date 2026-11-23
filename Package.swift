@@ -5,7 +5,7 @@ import PackageDescription
 // (../pocket-kit); for standalone work keep pocket-kit cloned next to this repository.
 // The standalone app (Standalone/) wraps the same library product.
 let package = Package(
-    name: "pocket-lexi-reader",
+    name: "lexi-reader",
     defaultLocalization: "uk",
     platforms: [.iOS(.v17)],
     products: [

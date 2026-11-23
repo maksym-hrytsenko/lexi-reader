@@ -13,7 +13,7 @@
 1. Поклади книгу будь-куди (EPUB, FB2, TXT, MD, HTML, PDF з текстом).
 2. Відкрий термінал у теці репозиторію й запусти Claude Code:
    ```bash
-   cd ~/Projects/pocket-lexi-reader
+   cd ~/Projects/lexi-reader
    claude
    ```
 3. Надішли команду:
