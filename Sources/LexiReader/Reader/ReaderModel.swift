@@ -12,6 +12,14 @@ struct WordSelection: Identifiable, Equatable {
     var word: LocatedWord
 }
 
+/// A long-pressed sentence whose translation (or its paragraph's) is shown until hidden.
+struct PassageSelection: Identifiable, Equatable {
+    let id = UUID()
+    var chapter: Int
+    var paragraph: Int
+    var sentence: Int
+}
+
 /// Reader state for one open book.
 @MainActor
 @Observable
@@ -23,6 +31,8 @@ final class ReaderModel {
     private(set) var paragraphIndex: Int
     private(set) var state: ReadingState
     var selection: WordSelection?
+    /// Translation on demand (long press); the page itself stays English-only.
+    var passage: PassageSelection?
     /// A jump the text view must perform (token changes each time).
     private(set) var scrollRequest = ScrollRequest(paragraph: 0, highlight: nil, token: 0)
     var isAtChapterEnd = false
@@ -54,12 +64,21 @@ final class ReaderModel {
         book.chapters[selection.chapter].paragraphs[selection.paragraph].sentences[selection.sentence]
     }
 
+    func sentence(_ passage: PassageSelection) -> Sentence {
+        paragraph(passage).sentences[passage.sentence]
+    }
+
+    func paragraph(_ passage: PassageSelection) -> Paragraph {
+        book.chapters[passage.chapter].paragraphs[passage.paragraph]
+    }
+
     // MARK: - Navigation
 
     func go(chapter: Int, paragraph: Int = 0, highlight: String? = nil) {
         guard book.chapters.indices.contains(chapter) else { return }
         chapterIndex = chapter
         paragraphIndex = paragraph
+        passage = nil
         isAtChapterEnd = false
         scrollRequest = ScrollRequest(paragraph: paragraph, highlight: highlight, token: scrollRequest.token + 1)
         persist()

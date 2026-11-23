@@ -14,6 +14,8 @@ struct ReaderContainer: View {
         Group {
             if let reader {
                 ReaderView(reader: reader, settings: model.settings)
+                    // The library's toast is hidden under this full-screen cover.
+                    .overlay(alignment: .top) { ToastView(toast: model.toast) }
             } else if failed {
                 ContentUnavailableView {
                     Label(L("lexi-reader.reader.missing"), systemImage: "exclamationmark.triangle")
@@ -45,6 +47,7 @@ struct ReaderView: View {
 
     private var colors: ThemeColors { ThemeColors.make(settings.theme, custom: settings.customBackground) }
 
+    /// The optional parallel mode (off by default): translations under paragraphs.
     private var showTranslations: Bool {
         reader.hasTranslations && settings.layout == .paragraph
     }
@@ -65,6 +68,16 @@ struct ReaderView: View {
                             horizontalInset: settings.margins, topInset: 12, bottomInset: 12)
                 .ignoresSafeArea(edges: .bottom)
         }
+        .overlay(alignment: .bottom) {
+            if let passage = reader.passage {
+                PassageTranslationCard(app: reader.app, reader: reader, passage: passage)
+                    .id(passage.id)
+                    .padding(.horizontal, 12)
+                    .padding(.bottom, 8)
+                    .transition(.move(edge: .bottom).combined(with: .opacity))
+            }
+        }
+        .animation(.spring(duration: 0.3), value: reader.passage?.id)
         .background(TranslationHost(translator: reader.app.translator))
         .safeAreaInset(edge: .top, spacing: 0) { topBar }
         .safeAreaInset(edge: .bottom, spacing: 0) { bottomBar }
@@ -97,6 +110,12 @@ struct ReaderView: View {
                 reader.selection = WordSelection(chapter: c, paragraph: p, sentence: s, word: word)
             }
         }
+        .task {
+            guard let (c, p, s) = AppModel.debugPassage, reader.passage == nil,
+                  reader.book.chapters.indices.contains(c) else { return }
+            try? await Task.sleep(for: .seconds(1))
+            reader.passage = PassageSelection(chapter: c, paragraph: p, sentence: s)
+        }
         #endif
         .statusBarHidden(false)
     }
@@ -112,14 +131,6 @@ struct ReaderView: View {
                 Text(reader.chapter.title(in: "en")).font(.caption).foregroundStyle(.secondary).lineLimit(1)
             }
             .frame(maxWidth: .infinity)
-            if reader.hasTranslations {
-                Button {
-                    settings.layout = settings.layout == .paragraph ? .off : .paragraph
-                } label: {
-                    Image(systemName: settings.layout == .paragraph ? "text.bubble.fill" : "text.bubble")
-                }
-                .accessibilityLabel(L("lexi-reader.reader.toggleTranslation"))
-            }
             Menu {
                 Button { sheet = .contents } label: { Label(L("lexi-reader.reader.contents"), systemImage: "list.bullet") }
                 Button { sheet = .search } label: { Label(L("lexi-reader.reader.search"), systemImage: "magnifyingglass") }
@@ -310,13 +321,15 @@ struct AppearanceSheet: View {
                     }
                 }
                 if hasTranslations {
-                    Section(L("lexi-reader.appearance.translation")) {
-                        Picker(L("lexi-reader.appearance.layout"), selection: $settings.layout) {
-                            Text(L("lexi-reader.layout.off")).tag(TranslationLayout.off)
-                            Text(L("lexi-reader.layout.paragraph")).tag(TranslationLayout.paragraph)
+                    Section {
+                        ParallelTranslationToggle(settings: settings)
+                        if settings.layout == .paragraph {
+                            slider(L("lexi-reader.appearance.translationSize"), value: $settings.translationScale, range: 0.6...1.0, step: 0.05, format: "%.2f")
                         }
-                        .pickerStyle(.segmented)
-                        slider(L("lexi-reader.appearance.translationSize"), value: $settings.translationScale, range: 0.6...1.0, step: 0.05, format: "%.2f")
+                    } header: {
+                        Text(L("lexi-reader.appearance.translation"))
+                    } footer: {
+                        Text(L("lexi-reader.settings.parallel.footer"))
                     }
                 }
                 Section {
@@ -361,5 +374,89 @@ struct AppearanceSheet: View {
             }
         }
         .buttonStyle(.plain)
+    }
+}
+
+/// The optional parallel mode: translations under every paragraph (off by default).
+struct ParallelTranslationToggle: View {
+    @Bindable var settings: SettingsModel
+
+    var body: some View {
+        Toggle(L("lexi-reader.settings.parallel"), isOn: Binding(
+            get: { settings.layout == .paragraph },
+            set: { settings.layout = $0 ? .paragraph : .off }))
+    }
+}
+
+/// Translation of a long-pressed sentence, or of its whole paragraph, over the English page.
+/// It stays until "Hide" or a tap on the text.
+struct PassageTranslationCard: View {
+    let app: AppModel
+    let reader: ReaderModel
+    let passage: PassageSelection
+
+    enum Scope: String, CaseIterable, Identifiable {
+        case sentence, paragraph
+        var id: String { rawValue }
+    }
+
+    @State private var scope: Scope = .sentence
+    @State private var translations: [Scope: String] = [:]
+    @State private var loading = false
+    @State private var failed = false
+
+    private var english: String {
+        scope == .sentence ? reader.sentence(passage).en : reader.paragraph(passage).text
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            HStack {
+                if reader.paragraph(passage).sentences.count > 1 {
+                    Picker(L("lexi-reader.passage.scope"), selection: $scope) {
+                        Text(L("lexi-reader.passage.sentence")).tag(Scope.sentence)
+                        Text(L("lexi-reader.passage.paragraph")).tag(Scope.paragraph)
+                    }
+                    .pickerStyle(.segmented)
+                    .fixedSize()
+                } else {
+                    Text(L("lexi-reader.passage.sentence")).font(.subheadline.weight(.semibold))
+                }
+                Spacer()
+                Button(L("lexi-reader.passage.hide")) { reader.passage = nil }
+                    .font(.subheadline.weight(.medium))
+            }
+            ScrollView {
+                VStack(alignment: .leading, spacing: 8) {
+                    Text(english).font(.callout).foregroundStyle(Color(uiColor: .secondaryLabel))
+                    if let text = translations[scope] {
+                        Text(text).font(.body).foregroundStyle(Color(uiColor: .label))
+                    } else if loading {
+                        HStack(spacing: 8) { ProgressView(); Text(L("lexi-reader.card.translating")).foregroundStyle(.secondary) }
+                    } else if failed {
+                        Text(L("lexi-reader.card.noTranslation")).foregroundStyle(.secondary)
+                    }
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .textSelection(.enabled)
+            }
+            .frame(maxHeight: 260)
+            .fixedSize(horizontal: false, vertical: true)
+        }
+        .padding(16)
+        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 18))
+        .shadow(color: .black.opacity(0.15), radius: 10, y: 3)
+        .task(id: scope) { await load() }
+    }
+
+    private func load() async {
+        guard translations[scope] == nil, let service = app.lookup else { return }
+        loading = true
+        failed = false
+        let text = scope == .sentence
+            ? await service.sentenceTranslation(reader.sentence(passage))
+            : await service.paragraphTranslation(reader.paragraph(passage))
+        loading = false
+        if let text { translations[scope] = text } else { failed = true }
     }
 }

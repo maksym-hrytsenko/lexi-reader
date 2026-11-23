@@ -22,7 +22,7 @@ struct WordsView: View {
             case .all: true
             case .new: entry.status != .learned
             case .learned: entry.status == .learned
-            case .sent: entry.botStatus != nil
+            case .sent: entry.botStatus == .added || entry.botStatus == .exists
             }
             guard matchesFilter else { return false }
             guard !query.isEmpty else { return true }
@@ -54,7 +54,7 @@ struct WordsView: View {
                             .tint(.green)
                         }
                         .contextMenu {
-                            if model.settings.isBotConnected && entry.botStatus == nil {
+                            if entry.botStatus == nil || entry.botStatus == .queued {
                                 Button { Task { await send(entry) } } label: { Label(L("lexi-reader.card.toBot"), systemImage: "paperplane") }
                             }
                             Button { Speech.shared.speak(entry.lemma) } label: { Label(L("lexi-reader.card.speak"), systemImage: "speaker.wave.2") }
@@ -125,7 +125,11 @@ struct WordRow: View {
                 if let pos = entry.pos { Text(pos).font(.caption).foregroundStyle(.secondary) }
                 Spacer()
                 if entry.status == .learned { Image(systemName: "checkmark.circle.fill").foregroundStyle(.green) }
-                if let bot = entry.botStatus {
+                if entry.botStatus == .queued {
+                    Image(systemName: "clock.arrow.circlepath")
+                        .foregroundStyle(.orange)
+                        .accessibilityLabel(L("lexi-reader.words.queued"))
+                } else if let bot = entry.botStatus {
                     Image(systemName: bot == .added ? "paperplane.fill" : "paperplane")
                         .foregroundStyle(.tint)
                         .accessibilityLabel(L("lexi-reader.words.inBot"))

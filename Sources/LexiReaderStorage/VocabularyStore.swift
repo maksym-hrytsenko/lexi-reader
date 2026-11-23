@@ -4,7 +4,8 @@ import LexiReaderCore
 /// A word the user saved while reading.
 public struct VocabularyEntry: Codable, Hashable, Identifiable, Sendable {
     public enum Status: String, Codable, CaseIterable, Sendable { case new, learning, learned }
-    public enum BotStatus: String, Codable, Sendable { case added, exists }
+    /// `queued`: waiting in the outbox (no connection); `added`/`exists`: the bot's answer.
+    public enum BotStatus: String, Codable, Sendable { case added, exists, queued }
 
     public var id: UUID
     /// Form in the text ("gave").

@@ -47,9 +47,9 @@ enum Keychain {
 
 /// How translations are laid out in the reader.
 enum TranslationLayout: String, CaseIterable, Identifiable {
-    /// English only; translations in the word card.
+    /// English only (the default): a word's translation on tap, a sentence's or paragraph's on long press.
     case off
-    /// The translation under every paragraph.
+    /// Optional parallel mode: the translation under every paragraph.
     case paragraph
     var id: String { rawValue }
 }
@@ -126,6 +126,9 @@ final class SettingsModel {
     /// Use the API live for words/sentences of books without prepared translations.
     var liveAPI: Bool { didSet { defaults.set(liveAPI, forKey: "api.live") } }
     var botURL: String { didSet { defaults.set(botURL, forKey: "bot.url") } }
+    /// The user's own Telegram id: the bot adds words only to this user's profile.
+    /// Entered in the settings (shown by /reader), never stored in the repository.
+    var botTelegramID: String { didSet { defaults.set(botTelegramID, forKey: "bot.telegramID") } }
 
     var apiKey: String { didSet { Keychain.write(apiKey, for: "anthropic-api-key") } }
     var botToken: String { didSet { Keychain.write(botToken, for: "bot-token") } }
@@ -136,10 +139,16 @@ final class SettingsModel {
             Self.translationLanguageKey: TranslationLanguage.uk.rawValue,
             "reader.fontSize": 19.0, "reader.font": ReaderFont.serif.rawValue, "reader.lineSpacing": 1.35,
             "reader.paragraphSpacing": 0.8, "reader.margins": 20.0, "reader.theme": ReaderTheme.system.rawValue,
-            "reader.customBackground": "#F4EBDD", "reader.layout": TranslationLayout.paragraph.rawValue,
+            "reader.customBackground": "#F4EBDD", "reader.layout": TranslationLayout.off.rawValue,
             "reader.translationScale": 0.85, "reader.justify": false, "reader.markSavedWords": true,
-"api.model": ClaudeModel.defaultModel.id, "api.live": true, "bot.url": "",
+            "api.model": ClaudeModel.defaultModel.id, "api.live": true, "bot.url": "", "bot.telegramID": "",
         ])
+        // Version 1 showed the parallel translation by default; the reader is English-only now
+        // and the parallel mode is an opt-in setting, so a stored "paragraph" is reset once.
+        if !defaults.bool(forKey: "reader.layout.englishOnlyDefault") {
+            defaults.set(true, forKey: "reader.layout.englishOnlyDefault")
+            defaults.removeObject(forKey: "reader.layout")
+        }
         translationLanguage = TranslationLanguage(rawValue: defaults.string(forKey: Self.translationLanguageKey) ?? "") ?? .uk
         fontSize = defaults.double(forKey: "reader.fontSize")
         font = ReaderFont(rawValue: defaults.string(forKey: "reader.font") ?? "") ?? .serif
@@ -148,13 +157,14 @@ final class SettingsModel {
         margins = defaults.double(forKey: "reader.margins")
         theme = ReaderTheme(rawValue: defaults.string(forKey: "reader.theme") ?? "") ?? .system
         customBackground = defaults.string(forKey: "reader.customBackground") ?? "#F4EBDD"
-        layout = TranslationLayout(rawValue: defaults.string(forKey: "reader.layout") ?? "") ?? .paragraph
+        layout = TranslationLayout(rawValue: defaults.string(forKey: "reader.layout") ?? "") ?? .off
         translationScale = defaults.double(forKey: "reader.translationScale")
         justify = defaults.bool(forKey: "reader.justify")
         markSavedWords = defaults.bool(forKey: "reader.markSavedWords")
         apiModelID = defaults.string(forKey: "api.model") ?? ClaudeModel.defaultModel.id
         liveAPI = defaults.bool(forKey: "api.live")
         botURL = defaults.string(forKey: "bot.url") ?? ""
+        botTelegramID = defaults.string(forKey: "bot.telegramID") ?? ""
         apiKey = Keychain.read("anthropic-api-key")
         botToken = Keychain.read("bot-token")
     }
@@ -171,7 +181,7 @@ final class SettingsModel {
         apiKey.isEmpty ? nil : AnthropicClient(apiKey: apiKey, model: apiModel)
     }
 
-    var botClient: BotClient? { BotClient(baseURL: botURL, token: botToken) }
+    var botClient: BotClient? { BotClient(baseURL: botURL, token: botToken, telegramID: botTelegramID) }
 
     var isBotConnected: Bool { botClient != nil }
 }

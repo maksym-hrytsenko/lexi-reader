@@ -95,3 +95,36 @@ func sampleBook(level: String = Edition.originalLevel) -> LexiBook {
         #expect(store.cacheCount == 0)
     }
 }
+
+@Suite struct BotOutboxTests {
+    func word(_ english: String, sentence: String = "He gave up.") -> BotWord {
+        BotWord(english: english, translations: ["uk": "здався"], sentence: sentence, book: "Test Book")
+    }
+
+    @Test func queueKeepsOrderDeduplicatesAndPersists() {
+        let directory = temporaryDirectory()
+        let outbox = BotOutbox(directory: directory)
+        #expect(outbox.all().isEmpty)
+        let first = outbox.enqueue(QueuedBotWord(entryID: UUID(), word: word("give up"), queuedAt: Date(timeIntervalSince1970: 1)))
+        outbox.enqueue(QueuedBotWord(entryID: nil, word: word("fight", sentence: "A fight."), queuedAt: Date(timeIntervalSince1970: 2)))
+        // The same word from the same sentence is queued once.
+        let again = outbox.enqueue(QueuedBotWord(entryID: nil, word: word("Give up"), queuedAt: Date(timeIntervalSince1970: 3)))
+        #expect(again.id == first.id)
+        #expect(BotOutbox(directory: directory).all().map(\.word.english) == ["Give up", "fight"])
+        outbox.markAttempt(first.id)
+        #expect(outbox.all().first?.attempts == 1)
+        outbox.remove(first.id)
+        outbox.remove(outbox.all()[0].id)
+        #expect(outbox.count == 0)
+        #expect(!FileManager.default.fileExists(atPath: directory.appendingPathComponent("bot-outbox.json").path))
+    }
+
+    @Test func queuedStatusRoundTrips() {
+        let store = VocabularyStore(directory: temporaryDirectory())
+        let saved = store.save(VocabularyEntry(surface: "gave", lemma: "give up", pos: nil, translations: ["uk": "здався"], general: nil,
+                                               sentence: "He gave up.", sentenceTranslations: nil, bookID: "b", bookTitle: "B", level: nil))
+        store.update(saved.id) { $0.botStatus = .queued }
+        #expect(store.all().first?.botStatus == .queued)
+    }
+}
+

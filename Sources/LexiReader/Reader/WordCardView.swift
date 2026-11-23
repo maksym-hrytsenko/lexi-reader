@@ -3,7 +3,8 @@ import AVFoundation
 import LexiReaderCore
 import LexiReaderStorage
 
-/// Card shown when a word is tapped: the instant translation first, "More" on demand.
+/// Card shown when a word is tapped: the word's translation first; the sentence's translation
+/// and "More" only on demand.
 struct WordCardView: View {
     let app: AppModel
     let reader: ReaderModel
@@ -15,8 +16,12 @@ struct WordCardView: View {
     @State private var details: WordDetails?
     @State private var loadingDetails = false
     @State private var detailsError: String?
+    /// Fetched once on demand; shown only while `showsSentenceTranslation` is on.
     @State private var sentenceTranslation: String?
+    @State private var showsSentenceTranslation = false
+    @State private var translatingSentence = false
     @State private var sendingToBot = false
+    @State private var botOutcome: AppModel.BotSendOutcome?
     @State private var showsDictionary = false
 
     private var language: TranslationLanguage { app.settings.translationLanguage }
@@ -28,6 +33,7 @@ struct WordCardView: View {
                 header
                 translationBlock
                 actions
+                if let botOutcome { botStatus(botOutcome) }
                 sentenceBlock
                 if expanded { detailsBlock }
             }
@@ -101,15 +107,16 @@ struct WordCardView: View {
             Button {
                 guard let lookup else { return }
                 sendingToBot = true
+                botOutcome = nil
                 Task {
-                    await app.sendToBot(lookup, sentence: sentence, sentenceTranslation: sentenceTranslation, book: reader.book)
+                    botOutcome = await app.sendToBot(lookup, sentence: sentence, sentenceTranslation: sentenceTranslation, book: reader.book)
                     sendingToBot = false
                 }
             } label: {
                 if sendingToBot { ProgressView() } else { Label(L("lexi-reader.card.toBot"), systemImage: "paperplane") }
             }
             .buttonStyle(.bordered)
-            .disabled(lookup == nil || sendingToBot || !app.settings.isBotConnected)
+            .disabled(lookup == nil || sendingToBot)
 
             Button {
                 withAnimation { expanded.toggle() }
@@ -126,17 +133,41 @@ struct WordCardView: View {
         .controlSize(.regular)
     }
 
+    private func botStatus(_ outcome: AppModel.BotSendOutcome) -> some View {
+        let icon = switch outcome {
+        case .added, .exists: "checkmark.circle.fill"
+        case .queued: "clock.arrow.circlepath"
+        case .notConfigured, .failed: "exclamationmark.triangle.fill"
+        }
+        let color: Color = switch outcome {
+        case .added, .exists: .green
+        case .queued: .orange
+        case .notConfigured, .failed: .red
+        }
+        return Label(outcome.message, systemImage: icon)
+            .font(.caption)
+            .foregroundStyle(color)
+            .fixedSize(horizontal: false, vertical: true)
+            .accessibilityAddTraits(.updatesFrequently)
+    }
+
     private var sentenceBlock: some View {
         VStack(alignment: .leading, spacing: 6) {
             Text(highlightedSentence).font(.callout)
-            if let sentenceTranslation {
+            if showsSentenceTranslation, let sentenceTranslation {
                 Text(sentenceTranslation).font(.callout).foregroundStyle(.secondary)
-            } else {
-                Button(L("lexi-reader.card.translateSentence")) {
-                    Task { sentenceTranslation = await app.lookup?.sentenceTranslation(sentence) }
-                }
-                .font(.caption)
+                    .transition(.opacity)
             }
+            Button {
+                Task { await toggleSentenceTranslation() }
+            } label: {
+                HStack(spacing: 6) {
+                    Text(showsSentenceTranslation ? L("lexi-reader.card.hideSentence") : L("lexi-reader.card.translateSentence"))
+                    if translatingSentence { ProgressView().controlSize(.mini) }
+                }
+            }
+            .font(.caption)
+            .disabled(translatingSentence)
         }
         .padding(12)
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -228,13 +259,33 @@ struct WordCardView: View {
         expanded = false
         details = nil
         detailsError = nil
+        botOutcome = nil
+        showsSentenceTranslation = false
+        sentenceTranslation = nil
         let instant = service.instant(word: selection.word, sentence: sentence, book: reader.book)
         lookup = instant
-        sentenceTranslation = sentence.translation(language)
         if instant.contextual[language.rawValue]?.isEmpty ?? true {
             refining = true
             lookup = await service.refine(instant, sentence: sentence)
             refining = false
+        }
+    }
+
+    /// The sentence translation appears only on request and hides on the second press.
+    private func toggleSentenceTranslation() async {
+        if showsSentenceTranslation {
+            withAnimation { showsSentenceTranslation = false }
+            return
+        }
+        if sentenceTranslation == nil {
+            translatingSentence = true
+            sentenceTranslation = await app.lookup?.sentenceTranslation(sentence)
+            translatingSentence = false
+        }
+        if sentenceTranslation == nil {
+            app.show(L("lexi-reader.card.noTranslation"), isError: true)
+        } else {
+            withAnimation { showsSentenceTranslation = true }
         }
     }
 
@@ -258,7 +309,6 @@ struct WordCardView: View {
             details = WordDetails(lemma: lookup.lemma, pos: lookup.pos,
                                   context: lookup.contextual[language.rawValue].map { WordDetails.Pair(uk: $0, ru: $0) },
                                   general: lookup.general.isEmpty ? nil : WordDetails.Pair(uk: lookup.general["uk"] ?? "", ru: lookup.general["ru"] ?? ""))
-            if sentenceTranslation == nil { sentenceTranslation = await service.sentenceTranslation(sentence) }
         }
     }
 }

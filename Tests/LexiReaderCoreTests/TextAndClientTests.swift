@@ -92,16 +92,51 @@ import Testing
     }
 
     @Test func botRequestShape() throws {
-        let client = try #require(BotClient(baseURL: "https://bot.example.com/ ", token: " secret "))
+        let client = try #require(BotClient(baseURL: "https://bot.example.com/ ", token: " secret ", telegramID: " 123456789 "))
         let word = BotWord(english: "give up", translations: ["uk": "здався"], sentence: "He gave up.", book: "Test", level: "B1")
         let request = try client.makeAddRequest(word)
         #expect(request.url?.absoluteString == "https://bot.example.com/reader/words")
+        #expect(request.httpMethod == "POST")
         #expect(request.value(forHTTPHeaderField: "Authorization") == "Bearer secret")
+        #expect(request.value(forHTTPHeaderField: "X-Telegram-User-Id") == "123456789")
         let body = try JSONSerialization.jsonObject(with: request.httpBody!) as! [String: Any]
         #expect(body["english"] as? String == "give up")
         #expect(body["sentence"] as? String == "He gave up.")
-        #expect(BotClient(baseURL: "", token: "x") == nil)
-        #expect(BotClient(baseURL: "https://x", token: "") == nil)
+        #expect(body["telegram_id"] == nil)
+        let ping = client.makePingRequest()
+        #expect(ping.url?.absoluteString == "https://bot.example.com/reader/ping")
+        #expect(ping.value(forHTTPHeaderField: "X-Telegram-User-Id") == "123456789")
+        #expect(BotClient(baseURL: "", token: "x", telegramID: "1") == nil)
+        #expect(BotClient(baseURL: "https://x", token: "", telegramID: "1") == nil)
+        #expect(BotClient(baseURL: "https://x", token: "x", telegramID: "") == nil)
+        #expect(BotClient(baseURL: "https://x", token: "x", telegramID: "@me") == nil)
+        #expect(BotClient.parseTelegramID("-5") == nil)
+    }
+
+    @Test func botPingAndErrors() throws {
+        let client = try #require(BotClient(baseURL: "https://bot.example.com", token: "k", telegramID: "42"))
+        #expect(try client.parsePing(Data(#"{"ok": true, "user": "Max", "telegram_id": 42}"#.utf8)) == "Max")
+        #expect(throws: BotError.wrongUser(7)) { try client.parsePing(Data(#"{"ok": true, "user": "X", "telegram_id": 7}"#.utf8)) }
+        #expect(throws: BotError.badResponse) { try client.parsePing(Data("{}".utf8)) }
+
+        func response(_ code: Int) -> HTTPURLResponse {
+            HTTPURLResponse(url: client.baseURL, statusCode: code, httpVersion: nil, headerFields: nil)!
+        }
+        let body = Data(#"{"error": "the key belongs to another Telegram user"}"#.utf8)
+        #expect(throws: BotError.unauthorized) { try BotClient.check(response(401), body) }
+        #expect(throws: BotError.forbidden("the key belongs to another Telegram user")) { try BotClient.check(response(403), body) }
+        #expect(throws: BotError.http(502, "")) { try BotClient.check(response(502), Data()) }
+        try BotClient.check(response(200), Data())
+
+        // Connection problems and a down server wait in the outbox; rejections are final.
+        #expect(BotError.isRetryable(URLError(.notConnectedToInternet)))
+        #expect(BotError.isRetryable(URLError(.timedOut)))
+        #expect(BotError.isRetryable(URLError(.cannotConnectToHost)))
+        #expect(BotError.isRetryable(BotError.http(502, "")))
+        #expect(!BotError.isRetryable(BotError.http(400, "bad")))
+        #expect(!BotError.isRetryable(BotError.unauthorized))
+        #expect(!BotError.isRetryable(BotError.forbidden("")))
+        #expect(!BotError.isRetryable(URLError(.badURL)))
     }
 
     @Test func wordDetailsParsing() throws {

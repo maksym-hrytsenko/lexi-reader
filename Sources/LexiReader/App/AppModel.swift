@@ -1,4 +1,5 @@
 import Foundation
+import Network
 import Observation
 import SwiftUI
 import UniformTypeIdentifiers
@@ -15,6 +16,7 @@ final class AppModel {
     @ObservationIgnored let library: LibraryStore
     @ObservationIgnored let reading: ReadingStore
     @ObservationIgnored let vocabulary: VocabularyStore
+    @ObservationIgnored let outbox: BotOutbox
     @ObservationIgnored let lexicon: LexiconStore?
     @ObservationIgnored let translator = OnDeviceTranslator()
     @ObservationIgnored private(set) var lookup: LookupService?
@@ -28,6 +30,10 @@ final class AppModel {
     /// A non-English book waiting for a decision (prepare via API / instructions).
     var pendingSource: SourceDocument?
     var isImporting = false
+    /// Words waiting in the outbox for a connection.
+    var queuedBotWords = 0
+    @ObservationIgnored private var isFlushingOutbox = false
+    @ObservationIgnored private var pathMonitor: NWPathMonitor?
 
     struct Toast: Identifiable, Equatable {
         let id = UUID()
@@ -42,6 +48,7 @@ final class AppModel {
         library = LibraryStore(directory: directory)
         reading = ReadingStore(directory: directory)
         vocabulary = VocabularyStore(directory: directory)
+        outbox = BotOutbox(directory: directory)
         lexicon = try? LexiconStore(url: directory.appendingPathComponent("lexicon.sqlite"))
         preparation = PreparationService(directory: directory.appendingPathComponent("jobs"))
         if let lexicon {
@@ -50,6 +57,8 @@ final class AppModel {
         preparation.onFinished = { [weak self] book in self?.addPrepared(book) }
         seedSampleIfNeeded(directory: directory)
         reload()
+        queuedBotWords = outbox.count
+        watchNetwork()
     }
 
     func reload() {
@@ -196,36 +205,142 @@ final class AppModel {
         words.contains { $0.lemma.lowercased() == lemma.lowercased() && $0.bookID == bookID }
     }
 
-    /// Sends one word (pressed by the user) to the English bot; also keeps it in the local list.
-    func sendToBot(_ lookup: WordLookup, sentence: Sentence, sentenceTranslation: String?, book: LexiBook) async {
-        guard let client = settings.botClient else {
-            show(L("lexi-reader.bot.notConnected"), isError: true)
-            return
+    /// What happened to a word sent to the bot (shown in the word card and as a toast).
+    enum BotSendOutcome: Equatable {
+        case added(String)
+        case exists(String)
+        /// No connection: the word waits in the outbox and is sent automatically later.
+        case queued
+        case notConfigured
+        case failed(String)
+
+        var message: String {
+            switch self {
+            case .added(let word): L("lexi-reader.bot.added", word)
+            case .exists(let word): L("lexi-reader.bot.exists", word)
+            case .queued: L("lexi-reader.bot.queued")
+            case .notConfigured: L("lexi-reader.bot.notConnected")
+            case .failed(let message): message
+            }
         }
-        var entry = save(lookup, sentence: sentence, book: book)
-        let language = settings.translationLanguage.rawValue
-        var translations = lookup.contextual.filter { !$0.value.isEmpty }
-        if translations.isEmpty { translations = lookup.general }
-        var sentenceTranslations = entry.sentenceTranslations
-        if sentenceTranslations == nil, let sentenceTranslation { sentenceTranslations = [language: sentenceTranslation] }
-        let word = BotWord(english: lookup.lemma, translations: translations, sentence: sentence.en,
-                           sentenceTranslations: sentenceTranslations, book: book.work.title(in: "en"),
-                           level: lookup.entry?.level ?? book.edition.cefr?.rawValue)
+
+        var isError: Bool {
+            switch self {
+            case .notConfigured, .failed: true
+            default: false
+            }
+        }
+    }
+
+    /// Sends one word (pressed by the user) to the English bot; also keeps it in the local list.
+    /// Without a connection the word goes to the outbox and is delivered when the network is back.
+    @discardableResult
+    func sendToBot(_ lookup: WordLookup, sentence: Sentence, sentenceTranslation: String?, book: LexiBook) async -> BotSendOutcome {
+        guard let client = settings.botClient else {
+            show(BotSendOutcome.notConfigured.message, isError: true)
+            return .notConfigured
+        }
+        let entry = save(lookup, sentence: sentence, book: book)
+        let word = Self.botWord(lookup, entry: entry, sentence: sentence, sentenceTranslation: sentenceTranslation,
+                                language: settings.translationLanguage, book: book)
+        let outcome: BotSendOutcome
         do {
             let reply = try await client.add(word)
-            let status: VocabularyEntry.BotStatus = reply.status == "exists" ? .exists : .added
-            vocabulary.update(entry.id) {
-                $0.botStatus = status
-                $0.botSentAt = Date()
-            }
-            entry.botStatus = status
-            words = vocabulary.all()
-            show(status == .added ? L("lexi-reader.bot.added", reply.english) : L("lexi-reader.bot.exists", reply.english))
-        } catch BotError.unauthorized {
-            show(L("lexi-reader.bot.unauthorized"), isError: true)
+            outcome = record(reply, for: entry.id)
+            Task { await flushBotOutbox() }
+        } catch where BotError.isRetryable(error) {
+            outbox.enqueue(QueuedBotWord(entryID: entry.id, word: word))
+            setBotStatus(.queued, for: entry.id, sentAt: nil)
+            queuedBotWords = outbox.count
+            outcome = .queued
         } catch {
-            show(L("lexi-reader.bot.failed", error.localizedDescription), isError: true)
+            outcome = .failed(Self.describeBotError(error))
         }
+        show(outcome.message, isError: outcome.isError)
+        return outcome
+    }
+
+    /// The request for the bot: the lemma, the contextual translation, the sentence and its translations.
+    static func botWord(_ lookup: WordLookup, entry: VocabularyEntry, sentence: Sentence, sentenceTranslation: String?,
+                        language: TranslationLanguage, book: LexiBook) -> BotWord {
+        var translations = lookup.contextual.filter { !$0.value.isEmpty }
+        if translations.isEmpty { translations = lookup.general.filter { !$0.value.isEmpty } }
+        var sentenceTranslations = (entry.sentenceTranslations ?? [:]).filter { !$0.value.isEmpty }
+        if let sentenceTranslation, !sentenceTranslation.isEmpty, sentenceTranslations[language.rawValue] == nil {
+            sentenceTranslations[language.rawValue] = sentenceTranslation
+        }
+        return BotWord(english: lookup.lemma, translations: translations, sentence: sentence.en,
+                       sentenceTranslations: sentenceTranslations.isEmpty ? nil : sentenceTranslations,
+                       book: book.work.title(in: "en"), level: lookup.entry?.level ?? book.edition.cefr?.rawValue)
+    }
+
+    static func describeBotError(_ error: Error) -> String {
+        switch error {
+        case BotError.unauthorized: L("lexi-reader.bot.unauthorized")
+        case BotError.forbidden, BotError.wrongUser: L("lexi-reader.bot.forbidden")
+        case BotError.http(400, let message): L("lexi-reader.bot.rejected", message)
+        default: L("lexi-reader.bot.failed", error.localizedDescription)
+        }
+    }
+
+    private func record(_ reply: BotReply, for entryID: UUID?) -> BotSendOutcome {
+        let status: VocabularyEntry.BotStatus = reply.status == "exists" ? .exists : .added
+        if let entryID { setBotStatus(status, for: entryID, sentAt: Date()) }
+        return status == .added ? .added(reply.english) : .exists(reply.english)
+    }
+
+    private func setBotStatus(_ status: VocabularyEntry.BotStatus, for id: UUID, sentAt: Date?) {
+        vocabulary.update(id) {
+            $0.botStatus = status
+            if let sentAt { $0.botSentAt = sentAt }
+        }
+        words = vocabulary.all()
+    }
+
+    /// Delivers queued words one by one, oldest first; stops at the first connection problem.
+    /// A word the bot rejects for good (bad key, wrong user) stays queued until the settings are fixed.
+    func flushBotOutbox() async {
+        guard !isFlushingOutbox, let client = settings.botClient else { return }
+        let pending = outbox.all()
+        guard !pending.isEmpty else { return }
+        isFlushingOutbox = true
+        defer {
+            isFlushingOutbox = false
+            queuedBotWords = outbox.count
+        }
+        var delivered = 0
+        for item in pending {
+            do {
+                let reply = try await client.add(item.word)
+                outbox.remove(item.id)
+                _ = record(reply, for: item.entryID)
+                delivered += 1
+            } catch where BotError.isRetryable(error) {
+                outbox.markAttempt(item.id)
+                break
+            } catch BotError.http(400, _) {
+                // The bot will never accept this word: don't keep it forever.
+                outbox.remove(item.id)
+                if let entryID = item.entryID { vocabulary.update(entryID) { $0.botStatus = nil } }
+                words = vocabulary.all()
+            } catch {
+                outbox.markAttempt(item.id)
+                show(Self.describeBotError(error), isError: true)
+                break
+            }
+        }
+        if delivered > 0 { show(L("lexi-reader.bot.queueDelivered", delivered)) }
+    }
+
+    /// Retries the outbox when the device gets a connection back.
+    private func watchNetwork() {
+        let monitor = NWPathMonitor()
+        monitor.pathUpdateHandler = { [weak self] path in
+            guard path.status == .satisfied else { return }
+            Task { @MainActor in await self?.flushBotOutbox() }
+        }
+        monitor.start(queue: DispatchQueue(label: "LexiReader.NetworkMonitor"))
+        pathMonitor = monitor
     }
 
     func deleteWords(_ ids: Set<UUID>) {
@@ -253,16 +368,26 @@ final class AppModel {
 #if DEBUG
 extension AppModel {
     /// Screenshots and manual checks in the simulator:
-    /// `-lexiOpenBook <id>` opens a book, `-lexiSelectWord <chapter.paragraph.sentence.offset>` taps a word.
+    /// `-lexiOpenBook <id>` opens a book, `-lexiSelectWord <chapter.paragraph.sentence.offset>` taps a word,
+    /// `-lexiShowPassage <chapter.paragraph.sentence>` long-presses a sentence,
+    /// `-lexiBotURL <url> -lexiBotToken <key> -lexiBotTelegramID <id>` connect a local test bot.
     func applyDebugLaunchArguments() {
         let defaults = UserDefaults.standard
         if let id = defaults.string(forKey: "lexiOpenBook") { openBookID = id }
         if let theme = defaults.string(forKey: "lexiTheme"), let value = ReaderTheme(rawValue: theme) { settings.theme = value }
+        if let url = defaults.string(forKey: "lexiBotURL") { settings.botURL = url }
+        if let token = defaults.string(forKey: "lexiBotToken") { settings.botToken = token }
+        if let id = defaults.string(forKey: "lexiBotTelegramID") { settings.botTelegramID = id }
     }
 
     static var debugWordSelection: (Int, Int, Int, Int)? {
         let parts = (UserDefaults.standard.string(forKey: "lexiSelectWord") ?? "").split(separator: ".").compactMap { Int($0) }
         return parts.count == 4 ? (parts[0], parts[1], parts[2], parts[3]) : nil
+    }
+
+    static var debugPassage: (Int, Int, Int)? {
+        let parts = (UserDefaults.standard.string(forKey: "lexiShowPassage") ?? "").split(separator: ".").compactMap { Int($0) }
+        return parts.count == 3 ? (parts[0], parts[1], parts[2]) : nil
     }
 }
 #endif

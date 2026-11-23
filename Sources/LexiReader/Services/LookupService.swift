@@ -146,6 +146,18 @@ final class LookupService {
         return nil
     }
 
+    /// A paragraph's translation: the prepared one, otherwise its sentences one by one
+    /// (each goes through the same cache as a single sentence, so nothing is paid twice).
+    func paragraphTranslation(_ paragraph: Paragraph) async -> String? {
+        if let prepared = paragraph.translation(settings.translationLanguage), !prepared.isEmpty { return prepared }
+        var parts: [String] = []
+        for sentence in paragraph.sentences {
+            guard let text = await sentenceTranslation(sentence) else { return nil }
+            parts.append(text)
+        }
+        return parts.isEmpty ? nil : parts.joined(separator: " ")
+    }
+
     // MARK: - "More"
 
     /// Offline details when a lexicon entry is known; otherwise nil (the card offers the API).

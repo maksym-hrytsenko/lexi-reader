@@ -55,7 +55,6 @@
 "lexi-reader.reader.noBookmarks" = "No bookmarks";
 "lexi-reader.reader.noBookmarks.hint" = "Add one from the “…” menu while reading.";
 "lexi-reader.reader.appearance" = "Appearance";
-"lexi-reader.reader.toggleTranslation" = "Show or hide the translation";
 "lexi-reader.reader.nextChapter" = "Next chapter";
 "lexi-reader.reader.progress" = "Chapter %ld of %ld · %ld%%";
 "lexi-reader.appearance.text" = "Text";
@@ -68,11 +67,8 @@
 "lexi-reader.appearance.theme" = "Theme and background";
 "lexi-reader.appearance.background" = "Background color";
 "lexi-reader.appearance.translation" = "Translation";
-"lexi-reader.appearance.layout" = "Translation layout";
 "lexi-reader.appearance.translationSize" = "Translation size";
 "lexi-reader.appearance.markSaved" = "Underline saved words";
-"lexi-reader.layout.off" = "English only";
-"lexi-reader.layout.paragraph" = "Under paragraphs";
 "lexi-reader.theme.system" = "System";
 "lexi-reader.theme.light" = "Light";
 "lexi-reader.theme.sepia" = "Sepia";
@@ -119,7 +115,7 @@
 "lexi-reader.pos.idiom" = "idiom";
 "lexi-reader.pos.phrase" = "phrase";
 "lexi-reader.pos.name" = "name";
-"lexi-reader.bot.notConnected" = "The bot is not connected: add its address and key in settings";
+"lexi-reader.bot.notConnected" = "The bot is not connected: add its address, the key and your Telegram ID in settings";
 "lexi-reader.bot.unauthorized" = "The bot rejected the key. Get a new one with /reader";
 "lexi-reader.bot.failed" = "Could not send: %@";
 "lexi-reader.bot.added" = "“%@” added to the bot";
@@ -145,7 +141,7 @@
 "lexi-reader.settings.bot.token" = "Key from /reader";
 "lexi-reader.settings.bot.check" = "Check the connection";
 "lexi-reader.settings.bot.ok" = "Connected: %@";
-"lexi-reader.settings.bot.footer" = "Send /reader to the bot: it replies with the address and a personal key bound to your Telegram. A word reaches the bot only with the “To Telegram” button.";
+"lexi-reader.settings.bot.footer" = "Send /reader to the bot: it replies with the address, a personal key and your Telegram ID. The bot adds words only to that user's profile and accepts the key only together with that ID. A word reaches the bot only with the “To Telegram” button; offline it waits in a queue.";
 "lexi-reader.settings.api" = "Claude API (optional)";
 "lexi-reader.settings.apiKey" = "API key";
 "lexi-reader.settings.model" = "Model";
@@ -158,3 +154,22 @@
 "lexi-reader.settings.offline.footer" = "The dictionary grows with every prepared book. iOS offers to download Apple's language pack for on-device translation on first use.";
 "lexi-reader.settings.version" = "Version";
 "lexi-reader.settings.about" = "Lexi Reader — reading in English with instant translations. Test book: Aesop's Fables (tr. G. F. Townsend, Project Gutenberg, public domain).";
+
+/* Bot queue, Telegram ID, on-demand translation */
+"lexi-reader.bot.queued" = "No connection to the bot: the word is queued and will be sent when the network is back";
+"lexi-reader.bot.forbidden" = "The bot refused: the key does not belong to this Telegram ID. Check the ID and the key in settings";
+"lexi-reader.bot.rejected" = "The bot did not accept the word: %@";
+"lexi-reader.bot.queueDelivered" = "Queued words sent to the bot: %ld";
+"lexi-reader.card.hideSentence" = "Hide the sentence translation";
+"lexi-reader.passage.scope" = "What to translate";
+"lexi-reader.passage.sentence" = "Sentence";
+"lexi-reader.passage.paragraph" = "Paragraph";
+"lexi-reader.passage.hide" = "Hide";
+"lexi-reader.settings.parallel" = "Parallel translation";
+"lexi-reader.settings.parallel.footer" = "Off: the page is English only. Tap a word to see its translation; touch and hold a sentence to translate the sentence or its paragraph. On: the translation under every paragraph (prepared books).";
+"lexi-reader.settings.bot.telegramID" = "Your Telegram ID";
+"lexi-reader.settings.bot.telegramID.invalid" = "A Telegram ID is digits only (/reader shows it)";
+"lexi-reader.settings.bot.offline" = "No connection to the bot. Check the address and the internet";
+"lexi-reader.settings.bot.queue" = "Queued words";
+"lexi-reader.settings.bot.sendQueue" = "Send the queue now";
+"lexi-reader.words.queued" = "Waiting to be sent";

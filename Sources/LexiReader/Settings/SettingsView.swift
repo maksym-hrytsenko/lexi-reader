@@ -20,9 +20,10 @@ struct SettingsView: View {
                         Text(L("lexi-reader.language.uk")).tag(TranslationLanguage.uk)
                         Text(L("lexi-reader.language.ru")).tag(TranslationLanguage.ru)
                     }
+                    ParallelTranslationToggle(settings: settings)
                     Button(L("lexi-reader.reader.appearance")) { showsAppearance = true }
                 } footer: {
-                    Text(L("lexi-reader.settings.interfaceLanguage"))
+                    Text(L("lexi-reader.settings.parallel.footer") + "\n\n" + L("lexi-reader.settings.interfaceLanguage"))
                 }
 
                 Section {
@@ -31,6 +32,12 @@ struct SettingsView: View {
                         .keyboardType(.URL)
                         .autocorrectionDisabled()
                     SecureField(L("lexi-reader.settings.bot.token"), text: $settings.botToken)
+                    TextField(L("lexi-reader.settings.bot.telegramID"), text: $settings.botTelegramID)
+                        .keyboardType(.numberPad)
+                        .textContentType(.oneTimeCode)
+                    if !settings.botTelegramID.isEmpty, BotClient.parseTelegramID(settings.botTelegramID) == nil {
+                        Text(L("lexi-reader.settings.bot.telegramID.invalid")).font(.caption).foregroundStyle(.red)
+                    }
                     Button {
                         checkingBot = true
                         Task {
@@ -39,8 +46,11 @@ struct SettingsView: View {
                             do {
                                 let user = try await client.ping()
                                 botCheck = L("lexi-reader.settings.bot.ok", user)
+                                await model.flushBotOutbox()
+                            } catch where BotError.isRetryable(error) {
+                                botCheck = L("lexi-reader.settings.bot.offline")
                             } catch {
-                                botCheck = error.localizedDescription
+                                botCheck = AppModel.describeBotError(error)
                             }
                         }
                     } label: {
@@ -48,6 +58,11 @@ struct SettingsView: View {
                     }
                     .disabled(!model.settings.isBotConnected)
                     if let botCheck { Text(botCheck).font(.caption).foregroundStyle(.secondary) }
+                    if model.queuedBotWords > 0 {
+                        LabeledContent(L("lexi-reader.settings.bot.queue"), value: "\(model.queuedBotWords)")
+                        Button(L("lexi-reader.settings.bot.sendQueue")) { Task { await model.flushBotOutbox() } }
+                            .disabled(!model.settings.isBotConnected)
+                    }
                 } header: {
                     Text(L("lexi-reader.settings.bot"))
                 } footer: {

@@ -55,7 +55,6 @@
 "lexi-reader.reader.noBookmarks" = "Закладок нет";
 "lexi-reader.reader.noBookmarks.hint" = "Добавь закладку в меню «…» во время чтения.";
 "lexi-reader.reader.appearance" = "Оформление";
-"lexi-reader.reader.toggleTranslation" = "Показать или скрыть перевод";
 "lexi-reader.reader.nextChapter" = "Следующая глава";
 "lexi-reader.reader.progress" = "Глава %ld из %ld · %ld%%";
 "lexi-reader.appearance.text" = "Текст";
@@ -68,11 +67,8 @@
 "lexi-reader.appearance.theme" = "Тема и фон";
 "lexi-reader.appearance.background" = "Цвет фона";
 "lexi-reader.appearance.translation" = "Перевод";
-"lexi-reader.appearance.layout" = "Показ перевода";
 "lexi-reader.appearance.translationSize" = "Размер перевода";
 "lexi-reader.appearance.markSaved" = "Подчёркивать сохранённые слова";
-"lexi-reader.layout.off" = "Только английский";
-"lexi-reader.layout.paragraph" = "Под абзацем";
 "lexi-reader.theme.system" = "Системная";
 "lexi-reader.theme.light" = "Светлая";
 "lexi-reader.theme.sepia" = "Сепия";
@@ -119,7 +115,7 @@
 "lexi-reader.pos.idiom" = "идиома";
 "lexi-reader.pos.phrase" = "выражение";
 "lexi-reader.pos.name" = "имя";
-"lexi-reader.bot.notConnected" = "Бот не подключён: добавь адрес и ключ в настройках";
+"lexi-reader.bot.notConnected" = "Бот не подключён: укажи адрес, ключ и свой Telegram ID в настройках";
 "lexi-reader.bot.unauthorized" = "Бот не принял ключ. Получи новый командой /reader";
 "lexi-reader.bot.failed" = "Не удалось отправить: %@";
 "lexi-reader.bot.added" = "«%@» добавлено в бот";
@@ -145,7 +141,7 @@
 "lexi-reader.settings.bot.token" = "Ключ от команды /reader";
 "lexi-reader.settings.bot.check" = "Проверить соединение";
 "lexi-reader.settings.bot.ok" = "Соединено: %@";
-"lexi-reader.settings.bot.footer" = "Напиши боту /reader: он пришлёт адрес и личный ключ, привязанный к твоему Telegram. Слово попадает в бот только кнопкой «В Telegram».";
+"lexi-reader.settings.bot.footer" = "Напиши боту /reader: он пришлёт адрес, личный ключ и твой Telegram ID. Бот добавляет слова только в профиль этого пользователя и принимает ключ только вместе с его ID. Слово попадает в бот только кнопкой «В Telegram»; без сети оно ждёт в очереди.";
 "lexi-reader.settings.api" = "Claude API (необязательно)";
 "lexi-reader.settings.apiKey" = "Ключ API";
 "lexi-reader.settings.model" = "Модель";
@@ -158,3 +154,22 @@
 "lexi-reader.settings.offline.footer" = "Словарь растёт с каждой подготовленной книгой. Языковой пакет Apple для перевода на устройстве iOS предложит загрузить при первом переводе.";
 "lexi-reader.settings.version" = "Версия";
 "lexi-reader.settings.about" = "Lexi Reader — чтение на английском с мгновенным переводом. Тестовая книга: Aesop's Fables (перевод G. F. Townsend, Project Gutenberg, общественное достояние).";
+
+/* Bot queue, Telegram ID, on-demand translation */
+"lexi-reader.bot.queued" = "Нет связи с ботом: слово в очереди, отправлю, как только появится сеть";
+"lexi-reader.bot.forbidden" = "Бот не принял запрос: ключ не принадлежит указанному Telegram ID. Проверь ID и ключ в настройках";
+"lexi-reader.bot.rejected" = "Бот не принял слово: %@";
+"lexi-reader.bot.queueDelivered" = "Слова из очереди отправлены в бот: %ld";
+"lexi-reader.card.hideSentence" = "Скрыть перевод предложения";
+"lexi-reader.passage.scope" = "Что перевести";
+"lexi-reader.passage.sentence" = "Предложение";
+"lexi-reader.passage.paragraph" = "Абзац";
+"lexi-reader.passage.hide" = "Скрыть";
+"lexi-reader.settings.parallel" = "Параллельный перевод";
+"lexi-reader.settings.parallel.footer" = "Выключено: страница только на английском. Коснись слова, чтобы увидеть его перевод; удерживай палец на предложении, чтобы перевести предложение или абзац. Включено: перевод под каждым абзацем (для подготовленных книг).";
+"lexi-reader.settings.bot.telegramID" = "Твой Telegram ID";
+"lexi-reader.settings.bot.telegramID.invalid" = "Telegram ID — это только цифры (его показывает команда /reader)";
+"lexi-reader.settings.bot.offline" = "Нет связи с ботом. Проверь адрес и интернет";
+"lexi-reader.settings.bot.queue" = "Слов в очереди";
+"lexi-reader.settings.bot.sendQueue" = "Отправить очередь сейчас";
+"lexi-reader.words.queued" = "Ждёт отправки";

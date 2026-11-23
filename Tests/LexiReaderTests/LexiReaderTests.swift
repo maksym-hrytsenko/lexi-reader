@@ -101,4 +101,45 @@ import PocketKit
         #expect(reloaded.fontSize == 22)
         #expect(defaults.dictionaryRepresentation().keys.allSatisfy { !$0.lowercased().contains("apikey") && !$0.contains("token") })
     }
+
+    @Test func readerIsEnglishOnlyByDefault() {
+        let fresh = SettingsModel(defaults: UserDefaults(suiteName: "lexi-layout-\(UUID().uuidString)")!)
+        #expect(fresh.layout == .off)
+
+        // A version-1 install that stored the parallel layout is switched to English-only once…
+        let old = UserDefaults(suiteName: "lexi-layout-\(UUID().uuidString)")!
+        old.set(TranslationLayout.paragraph.rawValue, forKey: "reader.layout")
+        let migrated = SettingsModel(defaults: old)
+        #expect(migrated.layout == .off)
+        // …and a parallel layout chosen afterwards is kept.
+        migrated.layout = .paragraph
+        #expect(SettingsModel(defaults: old).layout == .paragraph)
+    }
+
+    @Test func botNeedsTheTelegramID() {
+        let defaults = UserDefaults(suiteName: "lexi-bot-\(UUID().uuidString)")!
+        let settings = SettingsModel(defaults: defaults)
+        settings.botURL = "https://bot.example.com"
+        #expect(BotClient(baseURL: settings.botURL, token: "key", telegramID: settings.botTelegramID) == nil)
+        settings.botTelegramID = "123456789"
+        #expect(BotClient(baseURL: settings.botURL, token: "key", telegramID: settings.botTelegramID)?.telegramID == 123456789)
+        #expect(SettingsModel(defaults: defaults).botTelegramID == "123456789")
+    }
+
+    @Test func botWordCarriesTheSentenceAndTranslations() throws {
+        let book = try LexiBookCodec.decode(Data(contentsOf: #require(LexiResources.sampleBookURL)))
+        let lookup = WordLookup(surface: "gave", lemma: "give up", pos: "phrasal verb",
+                                contextual: ["uk": "здався", "ru": ""], general: ["uk": "здаватися"], source: .book)
+        let sentence = Sentence(en: "At last he gave up.", uk: "Нарешті він здався.")
+        let entry = VocabularyEntry(surface: "gave", lemma: "give up", pos: nil, translations: lookup.contextual, general: nil,
+                                    sentence: sentence.en, sentenceTranslations: ["uk": "Нарешті він здався.", "ru": ""],
+                                    bookID: book.id, bookTitle: "", level: nil)
+        let word = AppModel.botWord(lookup, entry: entry, sentence: sentence, sentenceTranslation: "Наконец он сдался.",
+                                    language: .ru, book: book)
+        #expect(word.english == "give up")
+        #expect(word.translations == ["uk": "здався"])
+        #expect(word.sentence == "At last he gave up.")
+        #expect(word.sentenceTranslations == ["uk": "Нарешті він здався.", "ru": "Наконец он сдался."])
+        #expect(word.book == book.work.title(in: "en"))
+    }
 }
