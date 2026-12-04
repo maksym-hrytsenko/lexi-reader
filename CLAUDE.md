@@ -33,7 +33,7 @@
 ## Перевірка
 
 - Перед комітом: `make test`, зелений і без попереджень компілятора.
-- Змінювався інтерфейс: `make app`, перевірка в симуляторі; за можливості `make local` у хабі й перевірка на телефоні. Налагоджувальні аргументи запуску окремого застосунку: `-lexiOpenBook <id>`, `-lexiSelectWord c.p.s.offset`, `-lexiShowPassage c.p.s`, `-lexiTheme sepia`, `-lexiBotURL <url> -lexiBotToken <key> -lexiBotTelegramID <id>` (лише DEBUG; для бота — тільки локальний тестовий екземпляр на тестовій базі, не бойовий).
+- Змінювався інтерфейс: `make app`, перевірка в симуляторі; за можливості `make local` у хабі й перевірка на телефоні. Налагоджувальні аргументи запуску окремого застосунку: `-lexiImport <шлях від домашньої теки застосунку>`, `-lexiOpenBook <id>`, `-lexiSelectWord c.p.s.offset`, `-lexiShowPassage c.p.s`, `-lexiTheme sepia`, `-lexiBotURL <url> -lexiBotToken <key> -lexiBotTelegramID <id>` (лише DEBUG; для бота — тільки локальний тестовий екземпляр на тестовій базі, не бойовий).
 - Читалка за замовчуванням лише англійською; переклад речення/абзацу тільки за дією користувача. Паралельний режим не робити типовим.
 - Apple Translation у симуляторі не працює, тож переклад на пристрої перевіряється лише на iPhone.
 - `tools/lexi.py`: лише стандартна бібліотека. Після змін проганяй приклад: `python3 tools/lexi.py split examples/aesop/source.en.txt --out work/aesop --id aesops-fables --title "Aesop's Fables" --lang en` → `save --file examples/aesop/result-001.json` → `assemble` → `validate`.

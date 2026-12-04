@@ -368,11 +368,15 @@ final class AppModel {
 #if DEBUG
 extension AppModel {
     /// Screenshots and manual checks in the simulator:
+    /// `-lexiImport <path>` imports a file (path relative to the app home, e.g. `tmp/book.lexibook`),
     /// `-lexiOpenBook <id>` opens a book, `-lexiSelectWord <chapter.paragraph.sentence.offset>` taps a word,
     /// `-lexiShowPassage <chapter.paragraph.sentence>` long-presses a sentence,
     /// `-lexiBotURL <url> -lexiBotToken <key> -lexiBotTelegramID <id>` connect a local test bot.
     func applyDebugLaunchArguments() {
         let defaults = UserDefaults.standard
+        if let path = defaults.string(forKey: "lexiImport") {
+            importFile(URL(fileURLWithPath: path, relativeTo: URL(fileURLWithPath: NSHomeDirectory(), isDirectory: true)))
+        }
         if let id = defaults.string(forKey: "lexiOpenBook") { openBookID = id }
         if let theme = defaults.string(forKey: "lexiTheme"), let value = ReaderTheme(rawValue: theme) { settings.theme = value }
         if let url = defaults.string(forKey: "lexiBotURL") { settings.botURL = url }
