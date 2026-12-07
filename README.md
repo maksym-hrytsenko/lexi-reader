@@ -2,60 +2,52 @@
 
 # Lexi Reader
 
-Читалка книг англійською для iPhone: торкаєшся слова й одразу бачиш, як воно перекладається **саме в цьому реченні**. Українська або російська на вибір. Живе всередині мого хабу [Pocket](https://github.com/maksym-hrytsenko/pocket) як модуль, а також запускається окремо.
+iOS reader for English books. Tap a word to see what it means **in that sentence**, in Ukrainian or Russian. Runs on its own or as a module of the [Pocket](https://github.com/maksym-hrytsenko/pocket) hub.
 
-## Що вміє
+[Українська версія](README.uk.md)
 
-- **Миттєвий переклад слова** по тапу: переклад у контексті, загальний переклад, лема, частина мови, рівень CEFR, вимова. Для підготовлених книг усе це вже лежить у файлі книги й працює без мережі та без запитів до ШІ.
-- **«Детальніше»**: значення в цьому реченні, інші значення, форми, приклади, переклад речення, системний словник iOS.
-- **Сторінка лише англійською**: суцільний текст без перекладу поруч. Переклад речення чи абзацу — довгим натисканням на речення, ховається кнопкою «Сховати» або тапом. Паралельний переклад під кожним абзацом — необов'язкова опція в налаштуваннях (вимкнена).
-- **Слова**: «Зберегти» у власний список і **«У Telegram»**. Друга кнопка надсилає слово в [бот для вивчення англійської](https://github.com/maksym-hrytsenko/english-telegram-bot-v2) разом із реченням із книги й перекладом. Тільки натисканням, по одному слову і лише в твій профіль бота (ключ від `/reader` + твій Telegram ID у налаштуваннях). Без мережі слово чекає в черзі й надсилається само, щойно з'явиться зв'язок. Експорт у CSV/JSON.
-- **Книги**: EPUB, FB2 (і .fb2.zip), TXT/MD, HTML, PDF з текстовим шаром і власний формат `.lexibook`. Одна книга може мати кілька рівнів (Оригінал, A2, B1, B2, C1): у бібліотеці це одна картка з чипами рівнів.
-- **Читалка**: 9 шрифтів, розмір, міжрядковий інтервал, відступи між абзацами, поля, вирівнювання, 6 тем і власний колір фону. За замовчуванням тема системна. Також зміст, пошук (англійською й у перекладах), закладки, прогрес, позиція зберігається.
-- **Мова інтерфейсу**: українська, російська, англійська.
+## Features
 
-## Як книги потрапляють у застосунок
+- **Word card:** translation in context, general translation, lemma, part of speech, CEFR level and pronunciation. Prepared books carry this data in the file, so it works offline.
+- **Sentence translation** with a long press; the page itself stays in English.
+- **Reading levels:** one book can hold the original and A2, B1, B2 and C1 versions.
+- **Formats:** EPUB, FB2, TXT, Markdown, HTML, PDF with a text layer, and the app's own `.lexibook`.
+- **Saved words:** CSV and JSON export, or one tap to send a word with its sentence to the [English Telegram bot](https://github.com/maksym-hrytsenko/english-telegram-bot-v2). Words wait in a queue while offline.
+- **Reader:** fonts, spacing, themes, contents, search, bookmarks and progress.
 
-| Книга | Шлях |
-| --- | --- |
-| Українською або російською | Через **підписку на Mac**: передаєш файл у Claude Code в цьому репозиторії (`/prepare-book <файл> B1`), він перекладає й адаптує під рівень, додає переклади речень uk/ru, переклад кожного слова в контексті та словник; результат `.lexibook` відкриваєш на iPhone. Покроково: [docs/TRANSLATION_WORKFLOW.md](docs/TRANSLATION_WORKFLOW.md) |
-| Англійською, з підготовкою | Те саме: переписати під рівень (або залишити оригінал) і додати переклади |
-| Англійською, без підготовки | «+» у бібліотеці → читаєш одразу. Слова перекладаються наживо: вбудований словник і переклад на пристрої (безкоштовно, офлайн), а з ключем API в налаштуваннях — Claude з кешем |
-| Через API в застосунку | Додаткова опція: ключ у налаштуваннях → «Адаптувати через API». Платно, див. [docs/API_COST.md](docs/API_COST.md) |
+## How AI is used
 
-У бібліотеці вже є тестова книга: дві байки Езопа (переклад G. F. Townsend, Project Gutenberg, суспільне надбання), підготовлені на B1.
+| Where | What happens |
+|---|---|
+| Book preparation on a Mac | `tools/lexi.py` splits the book into chunks. Claude Code translates or adapts them to a CEFR level and adds sentence translations and word meanings. The script then validates and assembles the `.lexibook` file |
+| Books without preparation | The built-in dictionary and on-device translation work for free; with an API key, Claude translates words in context and the answers are cached |
+| Preparation inside the app | Optional, through the Claude API |
 
-## Запуск
+Most of the AI work happens once, before reading, so a prepared book needs no network or API calls.
+
+## Tech stack
+
+Swift, SwiftUI, SQLite, Claude API (own client over URLSession), Swift Testing, Python for book preparation.
+
+## Structure
+
+| Path | Contents |
+|---|---|
+| `Sources/LexiReaderCore` | Book format, import, text analysis, prompts, Claude and bot clients, dictionary |
+| `Sources/LexiReaderStorage` | Library, bookmarks, saved words, translation cache |
+| `Sources/LexiReader` | Screens, services, module entry point |
+| `Standalone/` | Standalone app around the same module |
+| `tools/lexi.py` | Book preparation, standard library only |
+| `examples/` | Prepared sample books with intermediate files |
+
+## Run it
+
+Requires Xcode, `xcodegen` and [`pocket-kit`](https://github.com/maksym-hrytsenko/pocket-kit) in `../pocket-kit`.
 
 ```bash
-# поруч мають лежати ../pocket-kit (і ../Pocket для запуску в хабі)
-make test          # тести на iOS Simulator (Swift Testing)
-make app           # окремий застосунок у симуляторі (потрібен xcodegen)
-make device        # окремий застосунок на iPhone (займає одне з 3 місць безкоштовного Apple ID)
-cd ../Pocket && make local   # хаб з цим модулем на iPhone (основний спосіб)
+make test      # tests on the iOS Simulator
+make app       # standalone app in the simulator
+make device    # standalone app on an iPhone
 ```
 
-Підготовка книг: `python3 tools/lexi.py --help` (лише стандартна бібліотека Python 3).
-
-## Документація
-
-- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): модулі, дані, переклад слів, хаб, ухвалені рішення.
-- [docs/BOOK_FORMAT.md](docs/BOOK_FORMAT.md): формат `lexi-book` (рівні, вирівнювання мов, глоси, лексикон).
-- [docs/TRANSLATION_WORKFLOW.md](docs/TRANSLATION_WORKFLOW.md): переклад через підписку крок за кроком.
-- [docs/API_COST.md](docs/API_COST.md): довідка про вартість API.
-- [docs/BOT_INTEGRATION.md](docs/BOT_INTEGRATION.md): зв'язок із Telegram-ботом.
-- [docs/ROADMAP.md](docs/ROADMAP.md): що далі.
-- [CLAUDE.md](CLAUDE.md): правила розробки.
-
-## Структура
-
-| Шлях | Що там |
-| --- | --- |
-| `Sources/LexiReaderCore` | Формат книги, імпорт (EPUB/FB2/TXT/PDF/HTML, власний ZIP-читач), аналіз тексту (слово під пальцем, лема, частина мови), нарізка й збирання, промти, клієнти Claude API і бота, вбудований словник |
-| `Sources/LexiReaderStorage` | Бібліотека, позиція й закладки, збережені слова (JSON-файли), лексикон і кеш перекладів (SQLite) |
-| `Sources/LexiReader` | Екрани (бібліотека, читалка, картка слова, слова, налаштування), сервіси, тексти uk/ru/en, точка входу модуля |
-| `Standalone/` | Окремий застосунок навколо того самого модуля (XcodeGen) |
-| `tools/lexi.py` | Підготовка книг: split · system · prompt · save · status · assemble · validate · estimate |
-| `.claude/commands/prepare-book.md` | Команда Claude Code, що обробляє книгу повністю |
-| `examples/` | Приклади: байки Езопа (en → B1) і «Доглядач маяка» (uk → B1) з усіма проміжними файлами |
-| `branding/` | Лого й іконка (SVG-джерела та PNG) |
+Documentation (in Ukrainian): [architecture](docs/ARCHITECTURE.md), [book format](docs/BOOK_FORMAT.md), [translation workflow](docs/TRANSLATION_WORKFLOW.md), [API cost](docs/API_COST.md), [bot integration](docs/BOT_INTEGRATION.md).
