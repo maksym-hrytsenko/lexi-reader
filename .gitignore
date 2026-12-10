@@ -13,3 +13,6 @@ work/
 # Personal signing settings
 Standalone/Config/Local.xcconfig
 .claude/settings.local.json
+
+# Personal financial documents (broker statements) must never be committed
+Activity-Statement-*.pdf
